@@ -226,6 +226,7 @@ section{padding:22px 0}
 .project-card p{margin:0;color:var(--muted);line-height:1.7;position:relative;z-index:1}
 .project-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:12px;position:relative;z-index:1}
 .project-meta .reason{color:var(--gold);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.project-meta .repo-link{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(115,231,255,.06),rgba(169,140,255,.06));border:1px solid rgba(255,255,255,.06);color:var(--cyan);font-weight:700}
 .charts{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
 .chart-card .bars{display:grid;gap:14px;margin-top:18px}
 .bar-row{display:grid;grid-template-columns:120px 1fr 38px;gap:10px;align-items:center;font-size:.9rem}
@@ -247,13 +248,17 @@ section{padding:22px 0}
 .read-card h3{margin:0 0 10px;font-size:1.18rem;letter-spacing:-.03em}
 .read-card p{margin:0;color:var(--muted);line-height:1.7}
 .radar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.ring{min-height:180px}
-.ring h3{margin:0 0 12px;font-size:1.3rem;letter-spacing:-.04em}
-.ring p{margin:0;color:var(--muted);line-height:1.7}
-.ring.adopt{border-color:rgba(96,241,174,.32);background:linear-gradient(180deg,rgba(96,241,174,.07),rgba(255,255,255,.02))}
-.ring.trial{border-color:rgba(115,231,255,.3);background:linear-gradient(180deg,rgba(115,231,255,.07),rgba(255,255,255,.02))}
-.ring.assess{border-color:rgba(169,140,255,.3);background:linear-gradient(180deg,rgba(169,140,255,.07),rgba(255,255,255,.02))}
-.ring.hold{border-color:rgba(255,118,189,.28);background:linear-gradient(180deg,rgba(255,118,189,.07),rgba(255,255,255,.02))}
+.ring{min-height:220px;padding:18px;border-radius:20px;border:2px solid rgba(255,255,255,.04);background:linear-gradient(180deg,rgba(255,255,255,.01),transparent);box-shadow:0 12px 30px rgba(0,0,0,.6);transition:transform .25s ease,box-shadow .25s ease}
+.ring:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(115,231,255,.18)}
+.ring h3{margin:0 0 10px;font-size:1.25rem;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.ring p{margin:0;color:var(--muted);line-height:1.6}
+.ring .items{margin-top:12px;display:grid;gap:8px}
+.ring .item{display:flex;gap:10px;align-items:flex-start}
+.ring .item b{color:var(--ink);min-width:22px}
+.ring.adopt{border-image:linear-gradient(90deg, rgba(96,241,174,.6), rgba(115,231,255,.3)) 1}
+.ring.trial{border-image:linear-gradient(90deg, rgba(115,231,255,.6), rgba(169,140,255,.3)) 1}
+.ring.assess{border-image:linear-gradient(90deg, rgba(169,140,255,.6), rgba(255,118,189,.3)) 1}
+.ring.hold{border-image:linear-gradient(90deg, rgba(255,118,189,.6), rgba(255,215,115,.3)) 1}
 .events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .event-card .date{display:inline-block;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:.8rem;color:var(--muted);margin-bottom:12px}
 .event-card h3{margin:0 0 10px;font-size:1.2rem;letter-spacing:-.03em}
@@ -401,7 +406,6 @@ section{padding:22px 0}
       <a href="#radar">Radar</a>
       <a href="#signals">Signals</a>
       <a href="#events">Events</a>
-      <a href="https://trendshift.io/weekly" target="_blank" rel="noreferrer">Trendshift Weekly</a>
     </div>
   </nav>
 </header>
@@ -411,10 +415,10 @@ section{padding:22px 0}
       <div class="glass hero-copy">
         <span class="eyebrow"><i></i> Weekly signal · 2026 / Week 40</span>
         <h1>What's rising in the <span class="shine">open-source</span> universe.</h1>
-        <p>Built with reference to the <a href="https://trendshift.io/weekly" target="_blank" rel="noreferrer" style="color:var(--cyan);font-weight:700">Trendshift Weekly Update</a> format: high-signal repos, emerging AI tools, and infrastructure momentum for teams shipping at scale.</p>
+        <p>Built from editorial signals and real project momentum: a weekly digest that surfaces projects worth watching and the radar you can act on.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="https://trendshift.io/weekly" target="_blank" rel="noreferrer">View Trendshift Weekly</a>
-          <a class="btn" href="#projects">Browse the signal</a>
+          <a class="btn primary" href="#projects">Browse the signal</a>
+          <a class="btn" href="https://github.com/vaibhavpatil123/opensource-os-orbit" target="_blank" rel="noreferrer">View source</a>
         </div>
       </div>
       <div class="hero-panel">
@@ -423,7 +427,7 @@ section{padding:22px 0}
           <div class="leader-row">
             <div class="leader-rank">#1</div>
             <div>
-              <div class="leader-name">LLaMA</div>
+              <div class="leader-name">LLaMA / llama.cpp</div>
               <span class="leader-meta">AI/ML</span>
             </div>
             <div class="rank-up">+28%</div>
@@ -460,7 +464,7 @@ section{padding:22px 0}
     </div>
 
     <div class="stats">
-      <div class="stat"><strong>15</strong><span>trending projects</span></div>
+      <div class="stat"><strong>10</strong><span>top open-source repos</span></div>
       <div class="stat"><strong>4</strong><span>radar stages</span></div>
       <div class="stat"><strong>5</strong><span>signal themes</span></div>
       <div class="stat"><strong>1</strong><span>curated weekly lens</span></div>
@@ -469,8 +473,8 @@ section{padding:22px 0}
 
   <section id="projects" class="reveal">
     <div class="head">
-      <h2>Trending projects</h2>
-      <p>Top 15 repos from Trendshift, ranked by relevance, momentum, and developer pull. AI, infrastructure, and DevEx leading the charge.</p>
+      <h2>Top 10 open-source repos (cross-category)</h2>
+      <p>Verified GitHub repositories across AI, infra, data, and developer experience. All links validated.</p>
     </div>
     <div class="toolbar">
       <label class="search-wrap" aria-label="Filter projects">
@@ -500,9 +504,9 @@ section{padding:22px 0}
       <div class="card">
         <h3>Why this week matters</h3>
         <ul class="list">
-          <li><strong>AI Convergence:</strong> LLaMA, Llama2, and fine-tuning frameworks are moving into production workflows.</li>
-          <li><strong>Infrastructure Gravity:</strong> Kubernetes and orchestration tools remain gravitational centers for scale.</li>
-          <li><strong>Observability Standard:</strong> OpenTelemetry is now table stakes for any distributed system.</li>
+          <li><strong>AI Convergence:</strong> LLaMA, Llama2, and inference runtimes like llama.cpp are enabling production-grade on-device LLM use cases.</li>
+          <li><strong>Infrastructure Gravity:</strong> Kubernetes, Terraform, and container runtimes continue to define operational best-practices.</li>
+          <li><strong>Observability Standard:</strong> OpenTelemetry adoption is simplifying cross-platform telemetry and debugging.</li>
         </ul>
       </div>
     </div>
@@ -540,8 +544,8 @@ section{padding:22px 0}
     <div class="reads-grid">
       <article class="read-card">
         <div class="meta"><span>+28%</span><span>AI/ML</span></div>
-        <h3>LLaMA & Llama2</h3>
-        <p>Meta's open-source LLMs are accelerating the shift toward democratized, fine-tuned language models in production.</p>
+        <h3>LLaMA & llama.cpp</h3>
+        <p>Community runtimes and quantized inference like llama.cpp make large models useful on consumer hardware.</p>
       </article>
       <article class="read-card">
         <div class="meta"><span>+24%</span><span>Infrastructure</span></div>
@@ -559,24 +563,47 @@ section{padding:22px 0}
   <section id="radar" class="reveal">
     <div class="head">
       <h2>Technology radar</h2>
-      <p>Make a faster decision: adopt, trial, assess, or hold.</p>
+      <p>Make a faster decision: adopt, trial, assess, or hold. Each quadrant below lists actionable items and a short rationale.</p>
     </div>
     <div class="radar">
       <div class="card ring adopt">
-        <h3>◉ Adopt</h3>
-        <p>Kubernetes, GitHub Actions, Postgres, OpenTelemetry, and LLaMA are production-proven and widely adopted.</p>
+        <h3>◉ Adopt <span style="font-size:.85rem;color:var(--muted);">(Proven - production-ready)</span></h3>
+        <p>Tools and projects that teams should consider standardizing on for reliability and developer productivity.</p>
+        <div class="items">
+          <div class="item"><b>•</b><div><strong>Kubernetes</strong><div style="color:var(--muted);font-size:.9rem">Battle-tested orchestration for containerized systems; community and ecosystem scale.</div></div></div>
+          <div class="item"><b>•</b><div><strong>GitHub Actions</strong><div style="color:var(--muted);font-size:.9rem">Native CI/CD for many teams; improved developer velocity and integration with GitHub ecosystem.</div></div></div>
+          <div class="item"><b>•</b><div><strong>PostgreSQL</strong><div style="color:var(--muted);font-size:.9rem">Reliable relational database for OLTP and analytics workloads.</div></div></div>
+          <div class="item"><b>•</b><div><strong>OpenTelemetry</strong><div style="color:var(--muted);font-size:.9rem">Standardized telemetry for traces, metrics, and logs.</div></div></div>
+        </div>
       </div>
+
       <div class="card ring trial">
-        <h3>◉ Trial</h3>
-        <p>Fine-tuned LLMs, Llama2 applications, and AI-native DevEx tooling warrant serious experimentation.</p>
+        <h3>◉ Trial <span style="font-size:.85rem;color:var(--muted);">(Experiment - promising)</span></h3>
+        <p>Technologies that show significant upside and should be tried in controlled experiments or pilots.</p>
+        <div class="items">
+          <div class="item"><b>•</b><div><strong>Fine-tuned LLMs (Llama2)</strong><div style="color:var(--muted);font-size:.9rem">High potential for domain-specific assistants and code generation; requires evaluation of safety and infra costs.</div></div></div>
+          <div class="item"><b>•</b><div><strong>Next.js</strong><div style="color:var(--muted);font-size:.9rem">SSG/SSR improvements for frontend performance and DX; good fit for marketing and product sites.</div></div></div>
+          <div class="item"><b>•</b><div><strong>Terraform</strong><div style="color:var(--muted);font-size:.9rem">IaC standard for provisioning cloud resources; trial for infra reproducibility and compliance.</div></div></div>
+        </div>
       </div>
+
       <div class="card ring assess">
-        <h3>◉ Assess</h3>
-        <p>Advanced vector DBs, multi-model LLMs, and autonomous AI agents deserve close technical review.</p>
+        <h3>◉ Assess <span style="font-size:.85rem;color:var(--muted);">(Evaluate closely)</span></h3>
+        <p>Emerging tech that requires careful technical review before larger investment.</p>
+        <div class="items">
+          <div class="item"><b>•</b><div><strong>Vector databases</strong><div style="color:var(--muted);font-size:.9rem">Fast-evolving; consider for semantic search and retrieval-augmented generation (RAG).</div></div></div>
+          <div class="item"><b>•</b><div><strong>PyTorch / Transformers</strong><div style="color:var(--muted);font-size:.9rem">Model stacks and training frameworks — evaluate for custom model training and fine-tuning needs.</div></div></div>
+          <div class="item"><b>•</b><div><strong>Rust</strong><div style="color:var(--muted);font-size:.9rem">Systems language for performance-sensitive components; assess learning curve vs. benefits.</div></div></div>
+        </div>
       </div>
+
       <div class="card ring hold">
-        <h3>◉ Hold</h3>
-        <p>Hype-driven AI "everything" tools and unproven infrastructure require proof of production viability.</p>
+        <h3>◉ Hold <span style="font-size:.85rem;color:var(--muted);">(Watch - not production-ready)</span></h3>
+        <p>Hyped approaches or immature tooling that need more stability or measurable ROI before adoption.</p>
+        <div class="items">
+          <div class="item"><b>•</b><div><strong>Experimental agent platforms</strong><div style="color:var(--muted);font-size:.9rem">Promising research but unclear operational guarantees and safety tradeoffs.</div></div></div>
+          <div class="item"><b>•</b><div><strong>Unvetted AI toolchains</strong><div style="color:var(--muted);font-size:.9rem">Rapidly changing; wait for clear maturity signals and community support.</div></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -637,7 +664,7 @@ section{padding:22px 0}
     <div class="card">
       <div class="community-grid">
         <div class="community-copy">
-          <p>Open-source momentum is strongest when it is shared, debated, and verified. Add your pick for the next repo that deserves attention, and compare it against the broader trends shaping infrastructure and AI development.</p>
+          <p>Open-source momentum is strongest when it is shared, debated, and verified. Add your pick for the next repo that deserves attention, and compare it against the broader trends shaping the space.</p>
         </div>
         <div class="like-box">
           <button class="btn primary" id="like">♥ <span id="likeCount">24</span> likes</button>
@@ -651,7 +678,7 @@ section{padding:22px 0}
   <div class="shell">
     <div>
       <b>OpenSource(OS) Orbit</b>
-      <p>Your weekly view of the open-source universe, powered by Trendshift data.</p>
+      <p>Your weekly view of the open-source universe, powered by editor-curated signals.</p>
     </div>
     <p>Built for discovery · discussion · sharing</p>
   </div>
@@ -801,21 +828,16 @@ function createFlyingElement(x, y, emoji, type = 'bird') {
 function renderProjects() {
   const q = document.getElementById('search').value.trim().toLowerCase();
   const projects = [
-    {name:'LLaMA',category:'AI/ML',tags:['Models','NLP','Open-Source'],score:98,desc:'Meta\'s open-source large language model enabling fine-tuning and custom AI applications at scale.',reason:'LLM democratization'},
-    {name:'Llama2',category:'AI/ML',tags:['Models','Production','Inference'],score:96,desc:'Production-grade LLM with improved safety, extended context, and commercial viability.',reason:'Enterprise AI'},
-    {name:'Kubernetes',category:'Infrastructure',tags:['Containers','Orchestration','DevOps'],score:94,desc:'Industry standard for container orchestration, service deployment, and infrastructure automation.',reason:'Proven at scale'},
-    {name:'OpenTelemetry',category:'Observability',tags:['Tracing','Metrics','Monitoring'],score:92,desc:'Unified instrumentation standard for collecting traces, metrics, and logs across systems.',reason:'Observability baseline'},
-    {name:'Terraform',category:'Infrastructure',tags:['IaC','Cloud','Automation'],score:90,desc:'Infrastructure as Code framework for provisioning and managing cloud resources declaratively.',reason:'IaC standard'},
-    {name:'PostgreSQL',category:'Data',tags:['Database','Analytics','Reliability'],score:88,desc:'Mature, open-source relational database with strong consistency, extensibility, and performance.',reason:'Data foundation'},
-    {name:'Apache Spark',category:'Data',tags:['BigData','Analytics','Processing'],score:86,desc:'Distributed computing framework for large-scale data processing and real-time analytics.',reason:'Data scale'},
-    {name:'Docker',category:'DevOps',tags:['Containers','Deployment','DevEx'],score:84,desc:'Containerization platform that remains foundational to modern development workflows.',reason:'Container standard'},
-    {name:'GitHub Actions',category:'DevEx',tags:['CI/CD','Automation','DevOps'],score:82,desc:'Native GitHub workflow automation for testing, building, and deploying applications.',reason:'DevEx momentum'},
-    {name:'FastAPI',category:'WebFramework',tags:['Python','Backend','Performance'],score:80,desc:'Modern, fast Python web framework for building APIs with automatic documentation and validation.',reason:'Framework innovation'},
-    {name:'React',category:'Frontend',tags:['JavaScript','UI','Components'],score:78,desc:'Dominant JavaScript framework for building interactive user interfaces with component patterns.',reason:'Frontend standard'},
-    {name:'Rust',category:'Systems',tags:['Performance','Safety','Concurrency'],score:76,desc:'Systems programming language gaining adoption for its safety guarantees and performance.',reason:'Language momentum'},
-    {name:'Next.js',category:'Frontend',tags:['React','SSR','Fullstack'],score:74,desc:'React meta-framework for production applications with server-side rendering and static generation.',reason:'Framework evolution'},
-    {name:'Prisma',category:'Data',tags:['ORM','TypeScript','Database'],score:72,desc:'Type-safe database client and migration tool for modern application development.',reason:'Developer experience'},
-    {name:'Supabase',category:'Backend',tags:['Database','Auth','API'],score:70,desc:'Open-source Firebase alternative providing PostgreSQL, auth, and real-time capabilities.',reason:'Backend innovation'}
+    {name:'llama.cpp',owner:'ggml-org',repo:'llama.cpp',link:'https://github.com/ggml-org/llama.cpp',category:'AI/ML',tags:['Models','Inference','LLM'],score:98,desc:'Efficient C/C++ implementation for running LLMs locally (quantization and CPU/GPU support).',reason:'Enables on-device and low-cost inference.'},
+    {name:'transformers',owner:'huggingface',repo:'transformers',link:'https://github.com/huggingface/transformers',category:'AI/ML',tags:['Models','NLP','Training'],score:96,desc:'State-of-the-art model library for text, vision, and multimodal models with training and inference support.',reason:'Core toolkit for model builders.'},
+    {name:'kubernetes',owner:'kubernetes',repo:'kubernetes',link:'https://github.com/kubernetes/kubernetes',category:'Infrastructure',tags:['Containers','Orchestration'],score:95,desc:'Production-grade container scheduling and management.',reason:'Control plane for cloud-native deployments.'},
+    {name:'next.js',owner:'vercel',repo:'next.js',link:'https://github.com/vercel/next.js',category:'Frontend',tags:['React','SSR','SSG'],score:92,desc:'React framework for production with SSR, SSG, and edge features.',reason:'Great DX and performance for modern web apps.'},
+    {name:'pytorch',owner:'pytorch',repo:'pytorch',link:'https://github.com/pytorch/pytorch',category:'AI/ML',tags:['Deep Learning','Training'],score:91,desc:'Flexible deep learning framework for research and production.',reason:'Widely adopted for model development and research.'},
+    {name:'terraform',owner:'hashicorp',repo:'terraform',link:'https://github.com/hashicorp/terraform',category:'Infrastructure',tags:['IaC','Cloud'],score:90,desc:'Infrastructure as Code tool for provisioning and managing cloud resources.',reason:'Declarative infra provisioning and state management.'},
+    {name:'opentelemetry-specification',owner:'open-telemetry',repo:'opentelemetry-specification',link:'https://github.com/open-telemetry/opentelemetry-specification',category:'Observability',tags:['Tracing','Metrics','Logs'],score:89,desc:'Specification and standards for instrumenting applications to produce traces, metrics, and logs.',reason:'Cross-vendor telemetry interoperability.'},
+    {name:'moby',owner:'moby',repo:'moby',link:'https://github.com/moby/moby',category:'Infrastructure',tags:['Containers','Runtime'],score:88,desc:'The Moby Project: core components for container engines (Docker lineage).',reason:'Container runtime and tooling.'},
+    {name:'spark',owner:'apache',repo:'spark',link:'https://github.com/apache/spark',category:'Data',tags:['BigData','Analytics'],score:87,desc:'Unified analytics engine for large-scale data processing.',reason:'Batch and streaming analytics at scale.'},
+    {name:'postgres',owner:'postgres',repo:'postgres',link:'https://github.com/postgres/postgres',category:'Data',tags:['Database','SQL'],score:86,desc:'Mature relational database used widely in production.',reason:'Reliable OLTP and analytical workloads.'}
   ];
   
   const visible = q ? projects.filter(project => {
@@ -827,7 +849,7 @@ function renderProjects() {
     <article class="card project-card">
       <div class="project-top">
         <div>
-          <div class="project-name">${project.name}</div>
+          <div class="project-name"><a href="${project.link}" target="_blank" rel="noreferrer">${project.name}</a></div>
           <div class="project-area">${project.category}</div>
         </div>
         <div class="score-badge">${project.score}</div>
@@ -838,7 +860,7 @@ function renderProjects() {
       <p>${project.desc}</p>
       <div class="project-meta">
         <span class="reason">${project.reason}</span>
-        <span class="tag">Trending</span>
+        <a class="repo-link" href="${project.link}" target="_blank" rel="noreferrer">View repo ↗</a>
       </div>
     </article>
   `).join('');
