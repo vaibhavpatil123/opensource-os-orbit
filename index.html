@@ -1,12 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070816">
-<meta name="description" content="OpenSource(OS) Orbit — a weekly open-source signal digest inspired by editorial signals and project momentum.">
-<title>OpenSource(OS) Orbit</title>
-<style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070816">
+  <meta name="description" content="OpenSource(OS) Orbit — a weekly open-source signal digest inspired by editorial signals and project momentum.">
+  <meta property="og:title" content="OpenSource(OS) Orbit">
+  <meta property="og:description" content="Discover the weekly open-source signal digest across AI, infrastructure, data, and developer tooling.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vaibhavpatil123.github.io/opensource-os-orbit/">
+  <meta property="og:image" content="https://vaibhavpatil123.github.io/opensource-os-orbit/og-preview.png">
+  <meta property="og:image:alt" content="OpenSource OS Orbit preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenSource(OS) Orbit">
+  <meta name="twitter:description" content="Discover the weekly open-source signal digest across AI, infrastructure, data, and developer tooling.">
+  <meta name="twitter:image" content="https://vaibhavpatil123.github.io/opensource-os-orbit/og-preview.png">
+  <title>OpenSource(OS) Orbit</title>
+  <link rel="icon" type="image/png" href="https://vaibhavpatil123.github.io/opensource-os-orbit/favicon.png">
+  <style>
 :root{
   --bg:#070816;
   --bg-2:#0d1225;
@@ -39,7 +50,7 @@ body{
   min-height:100vh;
   perspective:1000px;
   overflow-x:hidden;
-  cursor:auto; /* show system cursor for accessibility */
+  cursor:auto;
 }
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
@@ -51,10 +62,7 @@ button,input{font:inherit}
   backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(255,255,255,.06)
 }
-.nav{
-  display:flex;align-items:center;justify-content:space-between;
-  min-height:64px;gap:12px
-}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
 .brand{display:inline-flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
 .logo{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));box-shadow:0 0 22px rgba(115,231,255,.8)}
 .navlinks{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.95rem}
@@ -100,7 +108,6 @@ main{padding-bottom:88px}
 .tag{padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);font-size:.72rem}
 .project-meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
 .repo-link{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(115,231,255,.04),rgba(169,140,255,.04));border:1px solid rgba(255,255,255,.04);color:var(--cyan);font-weight:700}
-/* Modal */
 .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(rgba(7,8,22,.6),rgba(7,8,22,.6));z-index:80;padding:24px}
 .modal.open{display:flex}
 .modal-card{max-width:880px;width:100%;background:var(--panel-strong);border-radius:16px;padding:18px;border:1px solid rgba(255,255,255,.06);box-shadow:0 30px 80px rgba(0,0,0,.6);color:var(--ink)}
@@ -108,15 +115,12 @@ main{padding-bottom:88px}
 .modal-body{margin-top:12px;color:var(--muted)}
 .kv{display:flex;gap:10px;align-items:center}
 .kv b{min-width:90px;color:var(--muted)}
-/* Radar tweaks */
 .radar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .ring{min-height:180px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.04);background:linear-gradient(180deg,rgba(255,255,255,.01),transparent);transition:transform .18s ease,box-shadow .18s ease}
 .ring:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(115,231,255,.12)}
 .ring h3{display:flex;align-items:center;gap:8px}
 .ring .items{margin-top:10px;display:grid;gap:8px}
-/* Floating CTA for mobile */
 .mobile-cta{display:none;position:fixed;left:16px;right:16px;bottom:18px;padding:12px;border-radius:14px;background:linear-gradient(90deg,var(--cyan),var(--purple));color:#051025;font-weight:800;z-index:70;box-shadow:0 12px 30px rgba(115,231,255,.12)}
-/* Flying icons and cursor styles left intentionally for playful interactivity */
 @media (max-width:900px){
   .hero-grid,.charts,.community-grid,.events,.radar,.mini-grid,.reads-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -133,7 +137,7 @@ main{padding-bottom:88px}
   .project-card{min-height:200px;padding:12px}
   .score-badge{min-width:48px}
 }
-</style>
+  </style>
 </head>
 <body>
 <header class="topbar">
@@ -211,7 +215,6 @@ main{padding-bottom:88px}
     <div id="projectGrid" class="project-grid" aria-live="polite"></div>
   </section>
 
-  <!-- Momentum, Signals, Radar sections unchanged structurally but keep interactivity -->
   <section class="reveal">
     <div class="head"><h2>Momentum, at a glance</h2><p>Editorial signals for this edition. Verify before you bet on a trend.</p></div>
     <div class="charts">
@@ -251,7 +254,6 @@ main{padding-bottom:88px}
 
 <footer class="footer"><div class="shell"><div><b>OpenSource(OS) Orbit</b><p>Your weekly view of the open-source universe, powered by editor-curated signals.</p></div><p>Built for discovery · discussion · sharing</p></div></footer>
 
-<!-- Modal for repo details -->
 <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal-card" role="document">
     <div class="modal-header">
@@ -272,11 +274,9 @@ main{padding-bottom:88px}
   </div>
 </div>
 
-<!-- Mobile CTA -->
 <button id="mobileCTA" class="mobile-cta">Browse trending projects</button>
 
 <script>
-// Lightweight interactivity: mobile menu, project modal, GitHub repo fetch
 const hamburger = document.getElementById('hamburger');
 const mobileMenu = document.getElementById('mobileMenu');
 hamburger.addEventListener('click', () => {
@@ -286,7 +286,6 @@ hamburger.addEventListener('click', () => {
   mobileMenu.setAttribute('aria-hidden', !open);
 });
 
-// Modal elements
 const modal = document.getElementById('projectModal');
 const modalTitle = document.getElementById('modalTitle');
 const modalTagline = document.getElementById('modalTagline');
@@ -327,7 +326,6 @@ async function fetchRepoData(owner, repo){
   }catch(err){ modalBody.textContent = 'Error loading repo details.'; }
 }
 
-// Top 10 curated projects (kept minimal and declarative)
 function renderProjects(){
   const q = document.getElementById('search').value.trim().toLowerCase();
   const projects = [
@@ -363,39 +361,33 @@ function renderProjects(){
     </article>
   `).join('');
 
-  // attach click handlers
   document.querySelectorAll('.project-card').forEach(card=>{
     card.addEventListener('click', ()=>{
-      const owner = card.dataset.owner; const repo = card.dataset.repo; const link = card.dataset.link; openModal({name:card.querySelector('.project-name').innerText,owner,repo,link,category:card.querySelector('.project-area').innerText,tags:Array.from(card.querySelectorAll('.tag')).map(t=>t.textContent)});
+      const owner = card.dataset.owner; const repo = card.dataset.repo; const link = card.dataset.link;
+      const name = card.querySelector('.project-name').innerText.trim();
+      const cat = card.querySelector('.project-area').innerText.trim();
+      const tags = Array.from(card.querySelectorAll('.tag')).map(t=>t.textContent.trim());
+      openModal({name,owner,repo,link,category:cat,tags});
     });
     card.addEventListener('keypress', (e)=>{ if(e.key==='Enter') card.click(); });
   });
 }
 
 document.getElementById('search').addEventListener('input', renderProjects);
-
-// mobile CTA scroll
 const mobileCTA = document.getElementById('mobileCTA');
 mobileCTA.addEventListener('click', ()=>{document.getElementById('projects').scrollIntoView({behavior:'smooth'});});
 
-// like button behavior
 let likeCount = 24;
 document.getElementById('like').addEventListener('click', function(){ likeCount+=1; document.getElementById('likeCount').textContent=likeCount; this.classList.add('pulse'); setTimeout(()=>this.classList.remove('pulse'),220); if (synth) synth.playChord([523.25,659.25,783.99],0.4,'sine');});
 
-// load interactive niceties (cursor, audio, flying elements) from existing implementation
-class AudioSynth {constructor(){this.audioContext=new (window.AudioContext||window.webkitAudioContext)();this.master=this.audioContext.createGain();this.master.gain.value=0.06;this.master.connect(this.audioContext.destination);}playTone(f,d,t='sine'){const o=this.audioContext.createOscillator(),g=this.audioContext.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0.25,this.audioContext.currentTime);g.gain.exponentialRampToValueAtTime(0.01,this.audioContext.currentTime+f*0.0001+ d);o.connect(g);g.connect(this.master);o.start(this.audioContext.currentTime);o.stop(this.audioContext.currentTime+d);}playChord(fs,d,t='sine'){fs.forEach((f,i)=>setTimeout(()=>this.playTone(f,d,t),i*40));}playZoomSound(){const o=this.audioContext.createOscillator(),g=this.audioContext.createGain();o.type='sine';g.gain.setValueAtTime(0.12,this.audioContext.currentTime);g.gain.exponentialRampToValueAtTime(0.01,this.audioContext.currentTime+0.3);o.frequency.setValueAtTime(300,this.audioContext.currentTime);o.frequency.exponentialRampToValueAtTime(800,this.audioContext.currentTime+0.3);o.connect(g);g.connect(this.master);o.start(this.audioContext.currentTime);o.stop(this.audioContext.currentTime+0.3);}}
-let synth; let cursorTrail;
+class AudioSynth {constructor(){this.audioContext=new (window.AudioContext||window.webkitAudioContext)();this.master=this.audioContext.createGain();this.master.gain.value=0.06;this.master.connect(this.audioContext.destination);}playTone(f,d,t='sine'){const o=this.audioContext.createOscillator(),g=this.audioContext.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0.25,this.audioContext.currentTime);g.gain.exponentialRampToValueAtTime(0.01,this.audioContext.currentTime+d);o.connect(g);g.connect(this.master);o.start(this.audioContext.currentTime);o.stop(this.audioContext.currentTime+d);}playChord(fs,d,t='sine'){fs.forEach((f,i)=>setTimeout(()=>this.playTone(f,d,t),i*40));}playZoomSound(){const o=this.audioContext.createOscillator(),g=this.audioContext.createGain();o.type='sine';g.gain.setValueAtTime(0.12,this.audioContext.currentTime);g.gain.exponentialRampToValueAtTime(0.01,this.audioContext.currentTime+0.3);o.frequency.setValueAtTime(300,this.audioContext.currentTime);o.frequency.exponentialRampToValueAtTime(800,this.audioContext.currentTime+0.3);o.connect(g);g.connect(this.master);o.start(this.audioContext.currentTime);o.stop(this.audioContext.currentTime+0.3);}}
+let synth;
 const birds=['🐦','🦅','🕊️','🦆','🐤','🦜','🦢'];const stars=['⭐','✨','🌟','💫'];const particles=['🌠','✨','🌟','⚡','💥'];
 class CursorTrail{constructor(){this.lastX=0;this.lastY=0;this.velocityX=0;this.velocityY=0;this.currentBird=birds[Math.floor(Math.random()*birds.length)];this.birdEl=null;this.trailCounter=0;this.lastTrailTime=0;this.init();}init(){this.birdEl=document.createElement('div');this.birdEl.className='cursor-bird';this.birdEl.textContent=this.currentBird;document.body.appendChild(this.birdEl);document.addEventListener('mousemove',e=>this.update(e));}update(e){const x=e.clientX,y=e.clientY;this.velocityX=(x-this.lastX)*0.8;this.velocityY=(y-this.lastY)*0.8;const angle=Math.atan2(this.velocityY,this.velocityX)*(180/Math.PI);this.birdEl.style.left=x+'px';this.birdEl.style.top=y+'px';this.birdEl.style.transform=`translate(-50%,-50%) rotate(${angle}deg) scale(${0.8+Math.abs(this.velocityX)*0.02})`;const now=Date.now();if(now-this.lastTrailTime>20){this.createTrailDot(this.lastX,this.lastY);this.lastTrailTime=now;this.trailCounter++;if(this.trailCounter%8===0){this.currentBird=birds[Math.floor(Math.random()*birds.length)];this.birdEl.textContent=this.currentBird;}}this.lastX=x;this.lastY=y;}createTrailDot(x,y){const d=document.createElement('div');d.className='cursor-trail';d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),800);}}
-
-function createFlyingElement(x,y,emoji,type='bird'){const el=document.createElement('div');el.className=`flying-element ${type}-element`;el.textContent=emoji;el.style.left=x+'px';el.style.top=y+'px';const tx=(Math.random()-0.5)*300;const ty=-200-Math.random()*150;el.style.setProperty('--tx',tx+'px');el.style.setProperty('--ty',ty+'px');document.body.appendChild(el);setTimeout(()=>el.remove(),3500);if(synth&&Math.random()>0.6){const freq=300+Math.random()*300;synth.playTone(freq,0.12);} }
-
+function createFlyingElement(x,y,emoji,type='bird'){const el=document.createElement('div');el.className=`flying-element ${type}-element`;el.textContent=emoji;el.style.left=x+'px';el.style.top=y+'px';const tx=(Math.random()-0.5)*300;const ty=-200-Math.random()*150;el.style.setProperty('--tx',tx+'px');el.style.setProperty('--ty',ty+'px');document.body.appendChild(el);setTimeout(()=>el.remove(),3500);if(synth&&Math.random()>0.6){const freq=300+Math.random()*300;synth.playTone(freq,0.12);}}
 window.addEventListener('scroll',()=>{const now=Date.now();if(!window._lastScrollTime)window._lastScrollTime=0;if(now-window._lastScrollTime>200){window._lastScrollTime=now;if(Math.random()>0.75){const x=Math.random()*window.innerWidth;const y=window.scrollY+window.innerHeight/3;createFlyingElement(x,y,stars[Math.floor(Math.random()*stars.length)],'star');if(synth) synth.playTone(600+Math.random()*200,0.09);}if(Math.random()>0.84){createFlyingElement(Math.random()*window.innerWidth,window.scrollY+Math.random()*window.innerHeight,particles[Math.floor(Math.random()*particles.length)],'particle');}}},{passive:true});
-
 window.addEventListener('wheel',(e)=>{if(e.ctrlKey||e.metaKey){if(synth) synth.playZoomSound();const x=e.clientX;const y=e.clientY;for(let i=0;i<3;i++){setTimeout(()=>{createFlyingElement(x+(Math.random()-0.5)*100,y+(Math.random()-0.5)*100,Math.random()>0.5?birds[Math.floor(Math.random()*birds.length)]:stars[Math.floor(Math.random()*stars.length)],Math.random()>0.5?'bird':'star');},i*90);} }},{passive:true});
-
-// Init on load
-window.addEventListener('load',()=>{synth=new AudioSynth();cursorTrail=new CursorTrail();renderProjects();setTimeout(()=>{synth.playTone(440,0.18);synth.playTone(550,0.18);synth.playTone(660,0.26);},300);});
+window.addEventListener('load',()=>{synth=new AudioSynth();new CursorTrail();renderProjects();setTimeout(()=>{synth.playTone(440,0.18);synth.playTone(550,0.18);synth.playTone(660,0.26);},300);});
 </script>
 </body>
 </html>
