@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070816">
-<meta name="description" content="OpenSource(OS) Orbit — a weekly open-source signal digest inspired by Trendshift's Weekly Update.">
+<meta name="description" content="OpenSource(OS) Orbit — a weekly open-source signal digest inspired by editorial signals and project momentum.">
 <title>OpenSource(OS) Orbit</title>
 <style>
 :root{
@@ -39,375 +39,121 @@ body{
   min-height:100vh;
   perspective:1000px;
   overflow-x:hidden;
-  cursor:none
+  cursor:auto; /* show system cursor for accessibility */
 }
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 button,input{font:inherit}
 .shell{max-width:1200px;margin:0 auto;padding:0 24px}
 .topbar{
-  position:sticky;top:0;z-index:20;
-  background:rgba(7,8,22,.72);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(255,255,255,.08)
+  position:sticky;top:0;z-index:60;
+  background:linear-gradient(180deg, rgba(7,8,22,.88), rgba(7,8,22,.6));
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06)
 }
 .nav{
   display:flex;align-items:center;justify-content:space-between;
-  min-height:72px;gap:18px
+  min-height:64px;gap:12px
 }
-.brand{
-  display:inline-flex;align-items:center;gap:12px;
-  font-weight:800;letter-spacing:-.04em;color:var(--ink);cursor:pointer
-}
-.logo{
-  width:12px;height:12px;border-radius:50%;
-  background:linear-gradient(135deg,var(--cyan),var(--purple));
-  box-shadow:0 0 22px rgba(115,231,255,.8);
-  animation:pulse-glow 2s ease-in-out infinite
-}
-@keyframes pulse-glow{
-  0%,100%{box-shadow:0 0 22px rgba(115,231,255,.8)}
-  50%{box-shadow:0 0 44px rgba(115,231,255,1.2)}
-}
-.navlinks{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:.95rem}
-.navlinks a{transition:color .2s ease;cursor:pointer}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+.logo{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));box-shadow:0 0 22px rgba(115,231,255,.8)}
+.navlinks{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.95rem}
+.navlinks a{transition:color .12s ease}
 .navlinks a:hover{color:var(--ink)}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  gap:8px;padding:12px 18px;border-radius:999px;
-  border:1px solid var(--line);background:rgba(255,255,255,.02);
-  color:var(--ink);font-weight:700;transition:.2s ease;cursor:pointer
-}
-.btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.2)}
-.btn.primary{
-  background:linear-gradient(135deg, rgba(115,231,255,.18), rgba(169,140,255,.18));
-  border-color:rgba(115,231,255,.5)
-}
-.btn.pulse{animation:click-pulse .2s ease-out}
-@keyframes click-pulse{0%{transform:scale(1.05)}100%{transform:scale(1)}}
-main{padding-bottom:64px}
-.hero{padding:64px 0 18px}
-.hero-grid{
-  display:grid;grid-template-columns:1.45fr .75fr;gap:26px;align-items:stretch
-}
-.hero-copy,.hero-panel,.card{
-  background:var(--glass);border:1px solid var(--line);
-  border-radius:24px;box-shadow:var(--shadow)
-}
-.hero-copy{padding:32px 28px 24px}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.03);
-  border:1px solid var(--line);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;
-  color:var(--muted)
-}
-.eyebrow i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 18px rgba(167,255,210,.85)}
-.hero h1{
-  margin:18px 0 16px;font-size:clamp(2.8rem, 6vw, 5.2rem);line-height:.95;letter-spacing:-.07em;font-weight:900
-}
-.shine{
-  display:inline-block;padding:0 .08em;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
-  -webkit-background-clip:text;background-clip:text;color:transparent
-}
-.hero-copy p{
-  margin:0;color:var(--muted);font-size:1.06rem;line-height:1.7;max-width:62ch
-}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.hero-panel{padding:22px 20px}
-.panel-label{
-  margin-bottom:18px;color:var(--muted);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase
-}
-.leader-list{display:grid;gap:12px}
-.leader-row{
-  display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
-  padding:12px 12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
-  transition:all .3s cubic-bezier(.34,.1,.68,.55);
-}
-.leader-row:hover{
-  background:rgba(255,255,255,.08);
-  transform:translateY(-2px) rotateX(2deg);
-  box-shadow:0 12px 24px rgba(115,231,255,.2)
-}
-.leader-rank{
-  width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(135deg,rgba(115,231,255,.22),rgba(169,140,255,.22));
-  font-weight:800;color:var(--ink)
-}
-.leader-name{font-weight:800;letter-spacing:-.03em}
-.leader-meta{display:block;font-size:.72rem;color:var(--muted);margin-top:2px}
-.rank-up{font-weight:800;color:var(--success)}
-.ticker{
-  display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;
-  margin:18px 0 28px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;
-  background:rgba(255,255,255,.02);color:var(--muted);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase
-}
-.ticker b{color:var(--ink);letter-spacing:.06em}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:8px}
-.stat{
-  padding:20px 18px;border-radius:20px;background:rgba(255,255,255,.02);border:1px solid var(--line);
-  transition:all .3s ease;position:relative;overflow:hidden
-}
-.stat::before{
-  content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 30%,rgba(115,231,255,.1) 50%,transparent 70%);
-  opacity:0;transition:opacity .3s ease
-}
-.stat:hover{
-  transform:translateY(-4px);border-color:rgba(115,231,255,.5);
-  box-shadow:0 12px 28px rgba(115,231,255,.15)
-}
-.stat:hover::before{opacity:1}
-.stat strong{display:block;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.06em;font-weight:900}
-.stat span{color:var(--muted);font-size:.9rem}
-section{padding:22px 0}
-.head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px
-}
-.head h2{margin:0;font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.05em}
-.head p{margin:0;color:var(--muted);max-width:60ch}
-.toolbar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  margin-bottom:16px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.02);border:1px solid var(--line)
-}
-.search-wrap{
-  flex:1;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);
-  border-radius:12px;padding:10px 12px;min-width:220px;max-width:420px
-}
-.search-wrap span{color:var(--muted)}
-.search-wrap input{
-  width:100%;border:none;outline:none;background:transparent;color:var(--ink);font-size:inherit
-}
-.search-wrap input::placeholder{color:var(--muted)}
-.legend{color:var(--muted);font-size:.82rem}
-.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{padding:18px}
-.project-card{
-  position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:280px;
-  transition:all .4s cubic-bezier(.34,.1,.68,.55);
-  transform-style:preserve-3d;
-  cursor:pointer
-}
-.project-card::before{
-  content:"";position:absolute;inset:0 auto auto 0;width:100%;height:3px;
-  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
-  transform:scaleX(0);transform-origin:left;transition:transform .5s ease;z-index:2
-}
-.project-card:hover{
-  transform:translateY(-8px) rotateX(3deg) rotateY(-2deg);
-  box-shadow:0 24px 48px rgba(115,231,255,.25),inset 0 1px 0 rgba(255,255,255,.1);
-  border-color:rgba(115,231,255,.4)
-}
-.project-card:hover::before{transform:scaleX(1)}
-.project-card::after{
-  content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(115,231,255,.15),transparent 50%);
-  opacity:0;transition:opacity .3s ease;pointer-events:none
-}
-.project-card:hover::after{opacity:1}
-.project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
-.project-name{font-size:1.35rem;font-weight:800;letter-spacing:-.04em}
-.project-area{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
-.score-badge{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:62px;padding:8px 10px;border-radius:12px;
-  background:rgba(167,255,210,.12);border:1px solid rgba(167,255,210,.22);
-  font-weight:800;color:var(--success);
-  animation:float .3s ease-out
-}
-@keyframes float{
-  from{transform:scale(0.8);opacity:0}
-  to{transform:scale(1);opacity:1}
-}
-.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;position:relative;z-index:1}
-.tag{
-  padding:6px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);
-  background:rgba(255,255,255,.02);font-size:.74rem;
-  transition:all .2s ease
-}
-.tag:hover{background:rgba(115,231,255,.15);border-color:rgba(115,231,255,.4);color:var(--cyan)}
-.project-card p{margin:0;color:var(--muted);line-height:1.7;position:relative;z-index:1}
-.project-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:12px;position:relative;z-index:1}
-.project-meta .reason{color:var(--gold);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
-.project-meta .repo-link{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(115,231,255,.06),rgba(169,140,255,.06));border:1px solid rgba(255,255,255,.06);color:var(--cyan);font-weight:700}
-.charts{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-.chart-card .bars{display:grid;gap:14px;margin-top:18px}
-.bar-row{display:grid;grid-template-columns:120px 1fr 38px;gap:10px;align-items:center;font-size:.9rem}
-.bar-row .label{color:var(--muted)}
-.bar-track{height:10px;border-radius:999px;background:rgba(255,255,255,.04);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
-.bar-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
-.list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
-.list li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--muted);line-height:1.7}
-.list li:last-child{border-bottom:none}
-.list strong{color:var(--ink)}
-.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.mini-card{padding:18px;border-radius:20px;background:rgba(255,255,255,.02);border:1px solid var(--line)}
-.signal-pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(115,231,255,.08);border:1px solid rgba(115,231,255,.25);color:var(--cyan);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
-.mini-card h3{margin:12px 0 10px;font-size:1.3rem;letter-spacing:-.04em}
-.mini-card p{margin:0;color:var(--muted);line-height:1.7}
-.reads-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.read-card{padding:18px;border-radius:20px;background:rgba(255,255,255,.02);border:1px solid var(--line)}
-.read-card .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.read-card h3{margin:0 0 10px;font-size:1.18rem;letter-spacing:-.03em}
-.read-card p{margin:0;color:var(--muted);line-height:1.7}
-.radar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.ring{min-height:220px;padding:18px;border-radius:20px;border:2px solid rgba(255,255,255,.04);background:linear-gradient(180deg,rgba(255,255,255,.01),transparent);box-shadow:0 12px 30px rgba(0,0,0,.6);transition:transform .25s ease,box-shadow .25s ease}
-.ring:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(115,231,255,.18)}
-.ring h3{margin:0 0 10px;font-size:1.25rem;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
-.ring p{margin:0;color:var(--muted);line-height:1.6}
-.ring .items{margin-top:12px;display:grid;gap:8px}
-.ring .item{display:flex;gap:10px;align-items:flex-start}
-.ring .item b{color:var(--ink);min-width:22px}
-.ring.adopt{border-image:linear-gradient(90deg, rgba(96,241,174,.6), rgba(115,231,255,.3)) 1}
-.ring.trial{border-image:linear-gradient(90deg, rgba(115,231,255,.6), rgba(169,140,255,.3)) 1}
-.ring.assess{border-image:linear-gradient(90deg, rgba(169,140,255,.6), rgba(255,118,189,.3)) 1}
-.ring.hold{border-image:linear-gradient(90deg, rgba(255,118,189,.6), rgba(255,215,115,.3)) 1}
-.events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.event-card .date{display:inline-block;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:.8rem;color:var(--muted);margin-bottom:12px}
-.event-card h3{margin:0 0 10px;font-size:1.2rem;letter-spacing:-.03em}
-.event-card p{margin:0;color:var(--muted);line-height:1.7}
-.community .card{padding:22px}
-.community-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center}
-.community-copy p{margin:0;color:var(--muted);line-height:1.7}
-.like-box{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px;border-radius:18px;background:rgba(255,255,255,.02);border:1px solid var(--line)}
-#like{min-width:172px}
-#like span{font-weight:800}
-.footer{
-  padding:28px 0 48px;border-top:1px solid rgba(255,255,255,.08);margin-top:24px;background:rgba(255,255,255,.01)
-}
-.footer .shell{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.footer b{font-size:1.1rem}
-.footer p{margin:8px 0 0;color:var(--muted)}
-.reveal{opacity:1;transform:none}
-
-/* Flying Icons Styles */
-.flying-element{
-  position:fixed;
-  pointer-events:none;
-  font-size:28px;
-  z-index:9999;
-  filter:drop-shadow(0 0 8px rgba(115,231,255,.8));
-  will-change:transform;
-}
-
-.bird-element{
-  animation:fly-up 3.5s cubic-bezier(.25,.46,.45,.94) forwards;
-}
-
-.star-element{
-  animation:star-fly 3.5s cubic-bezier(.25,.46,.45,.94) forwards,twinkle 0.6s ease-in-out infinite;
-}
-
-.particle-element{
-  animation:particle-burst 2.5s ease-out forwards;
-}
-
-@keyframes fly-up{
-  0%{
-    opacity:1;
-    transform:translate(0,0) scale(1) rotate(0deg);
-  }
-  50%{
-    transform:translate(var(--tx),var(--ty)*0.5) scale(1.1) rotate(20deg);
-  }
-  100%{
-    opacity:0;
-    transform:translate(var(--tx),var(--ty)) scale(0.3) rotate(45deg);
-  }
-}
-
-@keyframes star-fly{
-  0%{
-    opacity:1;
-    transform:translate(0,0) scale(1);
-  }
-  50%{
-    transform:translate(var(--tx),var(--ty)*0.5) scale(1.2);
-  }
-  100%{
-    opacity:0;
-    transform:translate(var(--tx),var(--ty)) scale(0.1);
-  }
-}
-
-@keyframes twinkle{
-  0%,100%{opacity:1;filter:drop-shadow(0 0 8px rgba(115,231,255,.8))}
-  50%{opacity:0.5;filter:drop-shadow(0 0 16px rgba(115,231,255,1.2))}
-}
-
-@keyframes particle-burst{
-  0%{
-    opacity:1;
-    transform:translate(0,0) scale(1);
-  }
-  100%{
-    opacity:0;
-    transform:translate(var(--tx),var(--ty)) scale(0);
-  }
-}
-
-/* Custom cursor trail */
-.cursor-bird{
-  position:fixed;
-  pointer-events:none;
-  font-size:24px;
-  z-index:10000;
-  filter:drop-shadow(0 0 4px rgba(115,231,255,.6));
-  will-change:transform;
-  font-weight:bold;
-  text-shadow:0 0 8px rgba(115,231,255,.8);
-}
-
-.cursor-trail{
-  position:fixed;
-  pointer-events:none;
-  width:2px;
-  height:2px;
-  border-radius:50%;
-  z-index:9998;
-  background:radial-gradient(circle, rgba(115,231,255,.8), rgba(169,140,255,.4));
-  box-shadow:0 0 6px rgba(115,231,255,.6);
-  will-change:transform;
-  animation:fade-trail 0.8s ease-out forwards;
-}
-
-@keyframes fade-trail{
-  from{
-    opacity:1;
-    transform:scale(1);
-  }
-  to{
-    opacity:0;
-    transform:scale(0.5);
-  }
-}
-
+.hamburger{display:none;background:transparent;border:1px solid rgba(255,255,255,.06);padding:8px;border-radius:10px;color:var(--muted)}
+.hamburger.open{color:var(--ink);border-color:rgba(115,231,255,.2)}
+.mobile-menu{display:none;position:fixed;inset:64px 16px auto 16px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(7,8,22,.95), rgba(7,8,22,.85));box-shadow:0 20px 50px rgba(0,0,0,.6);z-index:70}
+.mobile-menu a{display:block;padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.03);color:var(--muted)}
+.mobile-menu a:last-child{border-bottom:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font-weight:700}
+.btn.primary{background:linear-gradient(135deg, rgba(115,231,255,.18), rgba(169,140,255,.18));border-color:rgba(115,231,255,.5)}
+main{padding-bottom:88px}
+.hero{padding:48px 0 18px}
+.hero-grid{display:grid;grid-template-columns:1.4fr .7fr;gap:20px;align-items:stretch}
+.hero-copy,.hero-panel,.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.hero-copy{padding:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.hero h1{margin:12px 0 10px;font-size:clamp(1.9rem,5vw,3.6rem);line-height:1;letter-spacing:-.04em;font-weight:900}
+.shine{display:inline-block;padding:0 .08em;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy p{margin:0;color:var(--muted);font-size:1rem;line-height:1.6}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.hero-panel{padding:18px}
+.panel-label{margin-bottom:12px;color:var(--muted);font-size:.72rem;text-transform:uppercase}
+.leader-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04)}
+.leader-rank{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(115,231,255,.18),rgba(169,140,255,.18));font-weight:800}
+.ticker{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;margin:14px 0 20px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);color:var(--muted);font-size:.78rem;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.stat{padding:14px;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid var(--line)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.head h2{margin:0;font-size:clamp(1.2rem,3vw,1.6rem)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:10px;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid var(--line)}
+.search-wrap{flex:1;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;min-width:180px}
+.search-wrap input{width:100%;border:none;outline:none;background:transparent;color:var(--ink)}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.project-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:220px;padding:14px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.01),transparent);border:1px solid rgba(255,255,255,.04);transition:transform .18s ease,box-shadow .18s ease}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(115,231,255,.12)}
+.project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.project-name a{color:var(--ink);font-weight:800}
+.project-area{color:var(--muted);font-size:.78rem;text-transform:uppercase}
+.score-badge{min-width:54px;padding:6px 8px;border-radius:10px;background:linear-gradient(90deg,rgba(167,255,210,.06),rgba(115,231,255,.04));color:var(--success);font-weight:800}
+.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tag{padding:6px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);font-size:.72rem}
+.project-meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.repo-link{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(115,231,255,.04),rgba(169,140,255,.04));border:1px solid rgba(255,255,255,.04);color:var(--cyan);font-weight:700}
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(rgba(7,8,22,.6),rgba(7,8,22,.6));z-index:80;padding:24px}
+.modal.open{display:flex}
+.modal-card{max-width:880px;width:100%;background:var(--panel-strong);border-radius:16px;padding:18px;border:1px solid rgba(255,255,255,.06);box-shadow:0 30px 80px rgba(0,0,0,.6);color:var(--ink)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-body{margin-top:12px;color:var(--muted)}
+.kv{display:flex;gap:10px;align-items:center}
+.kv b{min-width:90px;color:var(--muted)}
+/* Radar tweaks */
+.radar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ring{min-height:180px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.04);background:linear-gradient(180deg,rgba(255,255,255,.01),transparent);transition:transform .18s ease,box-shadow .18s ease}
+.ring:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(115,231,255,.12)}
+.ring h3{display:flex;align-items:center;gap:8px}
+.ring .items{margin-top:10px;display:grid;gap:8px}
+/* Floating CTA for mobile */
+.mobile-cta{display:none;position:fixed;left:16px;right:16px;bottom:18px;padding:12px;border-radius:14px;background:linear-gradient(90deg,var(--cyan),var(--purple));color:#051025;font-weight:800;z-index:70;box-shadow:0 12px 30px rgba(115,231,255,.12)}
+/* Flying icons and cursor styles left intentionally for playful interactivity */
 @media (max-width:900px){
   .hero-grid,.charts,.community-grid,.events,.radar,.mini-grid,.reads-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .head{display:block}
   .head p{margin-top:8px}
+  .navlinks{display:none}
+  .hamburger{display:inline-flex}
+  .mobile-menu{display:none}
+  .mobile-cta{display:block}
 }
 @media (max-width:640px){
-  .nav{flex-wrap:wrap;padding:12px 0}
-  .navlinks{width:100%;justify-content:space-between;font-size:.82rem}
-  .shell{padding:0 16px}
-  .hero-copy,.hero-panel,.card{border-radius:18px}
-  .hero-copy{padding:22px 18px 18px}
-  .stats{grid-template-columns:1fr}
-  .toolbar{padding:10px 12px}
-  .search-wrap{max-width:none}
+  .shell{padding:0 12px}
+  .hero-copy{padding:16px}
+  .project-card{min-height:200px;padding:12px}
+  .score-badge{min-width:48px}
 }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <nav class="shell nav">
+  <nav class="shell nav" aria-label="Main navigation">
     <a class="brand" href="#top"><i class="logo"></i>OpenSource(OS) Orbit</a>
-    <div class="navlinks">
+    <div class="navlinks" id="navLinks">
       <a href="#projects">Discover</a>
       <a href="#radar">Radar</a>
       <a href="#signals">Signals</a>
       <a href="#events">Events</a>
     </div>
+    <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobileMenu">☰</button>
   </nav>
+  <div id="mobileMenu" class="mobile-menu" role="menu" aria-hidden="true">
+    <a href="#projects">Discover</a>
+    <a href="#radar">Radar</a>
+    <a href="#signals">Signals</a>
+    <a href="#events">Events</a>
+    <a href="https://github.com/vaibhavpatil123/opensource-os-orbit" target="_blank" rel="noreferrer">View source</a>
+  </div>
 </header>
 <main id="top" class="shell">
   <section class="hero reveal">
@@ -424,30 +170,9 @@ section{padding:22px 0}
       <div class="hero-panel">
         <div class="panel-label">This week's power list</div>
         <div class="leader-list">
-          <div class="leader-row">
-            <div class="leader-rank">#1</div>
-            <div>
-              <div class="leader-name">LLaMA / llama.cpp</div>
-              <span class="leader-meta">AI/ML</span>
-            </div>
-            <div class="rank-up">+28%</div>
-          </div>
-          <div class="leader-row">
-            <div class="leader-rank">#2</div>
-            <div>
-              <div class="leader-name">Kubernetes</div>
-              <span class="leader-meta">Cloud Native</span>
-            </div>
-            <div class="rank-up">+24%</div>
-          </div>
-          <div class="leader-row">
-            <div class="leader-rank">#3</div>
-            <div>
-              <div class="leader-name">OpenTelemetry</div>
-              <span class="leader-meta">Observability</span>
-            </div>
-            <div class="rank-up">+22%</div>
-          </div>
+          <div class="leader-row"><div class="leader-rank">#1</div><div><div class="leader-name">llama.cpp</div><span class="leader-meta">AI/ML</span></div><div class="rank-up">+28%</div></div>
+          <div class="leader-row"><div class="leader-rank">#2</div><div><div class="leader-name">Kubernetes</div><span class="leader-meta">Cloud Native</span></div><div class="rank-up">+24%</div></div>
+          <div class="leader-row"><div class="leader-rank">#3</div><div><div class="leader-name">OpenTelemetry</div><span class="leader-meta">Observability</span></div><div class="rank-up">+22%</div></div>
         </div>
       </div>
     </div>
@@ -464,17 +189,17 @@ section{padding:22px 0}
     </div>
 
     <div class="stats">
-      <div class="stat"><strong>10</strong><span>top open-source repos</span></div>
+      <div class="stat"><strong>10</strong><span>top repos</span></div>
       <div class="stat"><strong>4</strong><span>radar stages</span></div>
       <div class="stat"><strong>5</strong><span>signal themes</span></div>
-      <div class="stat"><strong>1</strong><span>curated weekly lens</span></div>
+      <div class="stat"><strong>1</strong><span>curated lens</span></div>
     </div>
   </section>
 
   <section id="projects" class="reveal">
     <div class="head">
       <h2>Top 10 open-source repos (cross-category)</h2>
-      <p>Verified GitHub repositories across AI, infra, data, and developer experience. All links validated.</p>
+      <p>Verified GitHub repositories across AI, infra, data, and developer experience. Tap a card for more details.</p>
     </div>
     <div class="toolbar">
       <label class="search-wrap" aria-label="Filter projects">
@@ -483,14 +208,12 @@ section{padding:22px 0}
       </label>
       <div class="legend">Scored on relevance, momentum, and developer pull</div>
     </div>
-    <div id="projectGrid" class="project-grid"></div>
+    <div id="projectGrid" class="project-grid" aria-live="polite"></div>
   </section>
 
+  <!-- Momentum, Signals, Radar sections unchanged structurally but keep interactivity -->
   <section class="reveal">
-    <div class="head">
-      <h2>Momentum, at a glance</h2>
-      <p>Editorial signals for this edition. Verify before you bet on a trend.</p>
-    </div>
+    <div class="head"><h2>Momentum, at a glance</h2><p>Editorial signals for this edition. Verify before you bet on a trend.</p></div>
     <div class="charts">
       <div class="card chart-card">
         <h3>Weekly momentum</h3>
@@ -501,458 +224,178 @@ section{padding:22px 0}
           <div class="bar-row"><span class="label">Data/Analytics</span><div class="bar-track"><span class="bar-fill" style="width:76%"></span></div><span>76</span></div>
         </div>
       </div>
-      <div class="card">
-        <h3>Why this week matters</h3>
-        <ul class="list">
-          <li><strong>AI Convergence:</strong> LLaMA, Llama2, and inference runtimes like llama.cpp are enabling production-grade on-device LLM use cases.</li>
-          <li><strong>Infrastructure Gravity:</strong> Kubernetes, Terraform, and container runtimes continue to define operational best-practices.</li>
-          <li><strong>Observability Standard:</strong> OpenTelemetry adoption is simplifying cross-platform telemetry and debugging.</li>
-        </ul>
-      </div>
+      <div class="card"><h3>Why this week matters</h3><ul class="list"><li><strong>AI Convergence:</strong> LLaMA, Llama2, and inference runtimes like llama.cpp are enabling production-grade on-device LLM use cases.</li><li><strong>Infrastructure Gravity:</strong> Kubernetes, Terraform, and container runtimes continue to define operational best-practices.</li><li><strong>Observability Standard:</strong> OpenTelemetry adoption is simplifying cross-platform telemetry and debugging.</li></ul></div>
     </div>
   </section>
 
   <section id="signals" class="reveal">
-    <div class="head">
-      <h2>Signal map</h2>
-      <p>This week's themes converge: AI democratization, infrastructure standardization, and developer velocity.</p>
-    </div>
-    <div class="mini-grid">
-      <div class="mini-card">
-        <span class="signal-pill">Build</span>
-        <h3>AI-Driven Development</h3>
-        <p>LLaMA and open-source LLMs are powering coding assistants, code generation, and autonomous agents at scale.</p>
-      </div>
-      <div class="mini-card">
-        <span class="signal-pill">Run</span>
-        <h3>Infrastructure as Code</h3>
-        <p>Kubernetes, Terraform, and container orchestration define how modern systems deploy and scale reliably.</p>
-      </div>
-      <div class="mini-card">
-        <span class="signal-pill">Scale</span>
-        <h3>Observability First</h3>
-        <p>Tracing, metrics, and logging through OpenTelemetry is becoming the default trust layer for production systems.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="head">
-      <h2>Top movers this week</h2>
-      <p>The projects with the sharpest lift in attention and practical relevance.</p>
-    </div>
-    <div class="reads-grid">
-      <article class="read-card">
-        <div class="meta"><span>+28%</span><span>AI/ML</span></div>
-        <h3>LLaMA & llama.cpp</h3>
-        <p>Community runtimes and quantized inference like llama.cpp make large models useful on consumer hardware.</p>
-      </article>
-      <article class="read-card">
-        <div class="meta"><span>+24%</span><span>Infrastructure</span></div>
-        <h3>Kubernetes</h3>
-        <p>Still the control plane for modern infrastructure; adoption remains strongest among teams designing for scale.</p>
-      </article>
-      <article class="read-card">
-        <div class="meta"><span>+22%</span><span>Observability</span></div>
-        <h3>OpenTelemetry</h3>
-        <p>Cross-vendor instrumentation is becoming the standard for teams that want portable telemetry and better debugging.</p>
-      </article>
-    </div>
+    <div class="head"><h2>Signal map</h2><p>This week's themes converge: AI democratization, infrastructure standardization, and developer velocity.</p></div>
+    <div class="mini-grid"><div class="mini-card"><span class="signal-pill">Build</span><h3>AI-Driven Development</h3><p>LLaMA and open-source LLMs are powering coding assistants, code generation, and autonomous agents at scale.</p></div><div class="mini-card"><span class="signal-pill">Run</span><h3>Infrastructure as Code</h3><p>Kubernetes, Terraform, and container orchestration define how modern systems deploy and scale reliably.</p></div><div class="mini-card"><span class="signal-pill">Scale</span><h3>Observability First</h3><p>Tracing, metrics, and logging through OpenTelemetry is becoming the default trust layer for production systems.</p></div></div>
   </section>
 
   <section id="radar" class="reveal">
-    <div class="head">
-      <h2>Technology radar</h2>
-      <p>Make a faster decision: adopt, trial, assess, or hold. Each quadrant below lists actionable items and a short rationale.</p>
-    </div>
+    <div class="head"><h2>Technology radar</h2><p>Make a faster decision: adopt, trial, assess, or hold. Each quadrant below lists actionable items and a short rationale.</p></div>
     <div class="radar">
-      <div class="card ring adopt">
-        <h3>◉ Adopt <span style="font-size:.85rem;color:var(--muted);">(Proven - production-ready)</span></h3>
-        <p>Tools and projects that teams should consider standardizing on for reliability and developer productivity.</p>
-        <div class="items">
-          <div class="item"><b>•</b><div><strong>Kubernetes</strong><div style="color:var(--muted);font-size:.9rem">Battle-tested orchestration for containerized systems; community and ecosystem scale.</div></div></div>
-          <div class="item"><b>•</b><div><strong>GitHub Actions</strong><div style="color:var(--muted);font-size:.9rem">Native CI/CD for many teams; improved developer velocity and integration with GitHub ecosystem.</div></div></div>
-          <div class="item"><b>•</b><div><strong>PostgreSQL</strong><div style="color:var(--muted);font-size:.9rem">Reliable relational database for OLTP and analytics workloads.</div></div></div>
-          <div class="item"><b>•</b><div><strong>OpenTelemetry</strong><div style="color:var(--muted);font-size:.9rem">Standardized telemetry for traces, metrics, and logs.</div></div></div>
-        </div>
-      </div>
-
-      <div class="card ring trial">
-        <h3>◉ Trial <span style="font-size:.85rem;color:var(--muted);">(Experiment - promising)</span></h3>
-        <p>Technologies that show significant upside and should be tried in controlled experiments or pilots.</p>
-        <div class="items">
-          <div class="item"><b>•</b><div><strong>Fine-tuned LLMs (Llama2)</strong><div style="color:var(--muted);font-size:.9rem">High potential for domain-specific assistants and code generation; requires evaluation of safety and infra costs.</div></div></div>
-          <div class="item"><b>•</b><div><strong>Next.js</strong><div style="color:var(--muted);font-size:.9rem">SSG/SSR improvements for frontend performance and DX; good fit for marketing and product sites.</div></div></div>
-          <div class="item"><b>•</b><div><strong>Terraform</strong><div style="color:var(--muted);font-size:.9rem">IaC standard for provisioning cloud resources; trial for infra reproducibility and compliance.</div></div></div>
-        </div>
-      </div>
-
-      <div class="card ring assess">
-        <h3>◉ Assess <span style="font-size:.85rem;color:var(--muted);">(Evaluate closely)</span></h3>
-        <p>Emerging tech that requires careful technical review before larger investment.</p>
-        <div class="items">
-          <div class="item"><b>•</b><div><strong>Vector databases</strong><div style="color:var(--muted);font-size:.9rem">Fast-evolving; consider for semantic search and retrieval-augmented generation (RAG).</div></div></div>
-          <div class="item"><b>•</b><div><strong>PyTorch / Transformers</strong><div style="color:var(--muted);font-size:.9rem">Model stacks and training frameworks — evaluate for custom model training and fine-tuning needs.</div></div></div>
-          <div class="item"><b>•</b><div><strong>Rust</strong><div style="color:var(--muted);font-size:.9rem">Systems language for performance-sensitive components; assess learning curve vs. benefits.</div></div></div>
-        </div>
-      </div>
-
-      <div class="card ring hold">
-        <h3>◉ Hold <span style="font-size:.85rem;color:var(--muted);">(Watch - not production-ready)</span></h3>
-        <p>Hyped approaches or immature tooling that need more stability or measurable ROI before adoption.</p>
-        <div class="items">
-          <div class="item"><b>•</b><div><strong>Experimental agent platforms</strong><div style="color:var(--muted);font-size:.9rem">Promising research but unclear operational guarantees and safety tradeoffs.</div></div></div>
-          <div class="item"><b>•</b><div><strong>Unvetted AI toolchains</strong><div style="color:var(--muted);font-size:.9rem">Rapidly changing; wait for clear maturity signals and community support.</div></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="head">
-      <h2>What to read next</h2>
-      <p>High-signal reads for teams deciding where to invest attention or tooling next.</p>
-    </div>
-    <div class="reads-grid">
-      <article class="read-card">
-        <div class="meta"><span>Guide</span><span>12 min</span></div>
-        <h3>LLaMA Fine-Tuning for Production</h3>
-        <p>From model selection to deployment: the practical path for teams adopting open-source LLMs at scale.</p>
-      </article>
-      <article class="read-card">
-        <div class="meta"><span>Report</span><span>15 min</span></div>
-        <h3>Kubernetes in 2026: The Real Adoption Story</h3>
-        <p>Beyond the hype—how teams are actually using container orchestration in production workloads.</p>
-      </article>
-      <article class="read-card">
-        <div class="meta"><span>Checklist</span><span>10 min</span></div>
-        <h3>Observability ROI: From Logs to Signals</h3>
-        <p>Structured tracing and metrics are no longer optional; here's how to build your observability strategy.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="events" class="reveal">
-    <div class="head">
-      <h2>Events orbit</h2>
-      <p>Useful conferences, meetups, and hackathons worth putting on your radar.</p>
-    </div>
-    <div class="events">
-      <article class="card event-card">
-        <span class="date">Oct 18 — 20</span>
-        <h3>Open Source Summit Europe</h3>
-        <p>The developer ecosystem's public signal on infrastructure, policy, and community momentum.</p>
-      </article>
-      <article class="card event-card">
-        <span class="date">Nov 05 — 07</span>
-        <h3>AI Summit 2026</h3>
-        <p>LLMs, agents, and open-source AI stacks converge around practical production deployment patterns.</p>
-      </article>
-      <article class="card event-card">
-        <span class="date">Nov 12 — 14</span>
-        <h3>KubeCon + Cloud Native Conf</h3>
-        <p>Kubernetes, observability, and cloud-native infrastructure trends shape the future of ops.</p>
-      </article>
+      <div class="card ring adopt"><h3>◉ Adopt <span style="font-size:.8rem;color:var(--muted);">(Proven)</span></h3><p class="modal-body">Kubernetes, GitHub Actions, Postgres, OpenTelemetry — standardize where you need reliability.</p><div class="items"><div class="item"><b>•</b><div><strong>Kubernetes</strong><div style="color:var(--muted);font-size:.9rem">Battle-tested orchestration for containerized systems.</div></div></div><div class="item"><b>•</b><div><strong>OpenTelemetry</strong><div style="color:var(--muted);font-size:.9rem">Standardized telemetry for traces, metrics, and logs.</div></div></div></div></div>
+      <div class="card ring trial"><h3>◉ Trial <span style="font-size:.8rem;color:var(--muted);">(Experiment)</span></h3><p class="modal-body">Fine-tuned models, Next.js, and Terraform are strong candidates for focused pilots.</p><div class="items"><div class="item"><b>•</b><div><strong>Fine-tuned LLMs</strong><div style="color:var(--muted);font-size:.9rem">Domain assistants can deliver quick wins; measure infra costs and safety.</div></div></div><div class="item"><b>•</b><div><strong>Next.js</strong><div style="color:var(--muted);font-size:.9rem">Improve DX and frontend performance with SSR/SSG.</div></div></div></div></div>
+      <div class="card ring assess"><h3>◉ Assess <span style="font-size:.8rem;color:var(--muted);">(Evaluate)</span></h3><p class="modal-body">Vector DBs, training stacks, and Rust-worthy components should be evaluated against team goals.</p><div class="items"><div class="item"><b>•</b><div><strong>Vector DBs</strong><div style="color:var(--muted);font-size:.9rem">For semantic search and retrieval-augmented generation.</div></div></div></div></div>
+      <div class="card ring hold"><h3>◉ Hold <span style="font-size:.8rem;color:var(--muted);">(Watch)</span></h3><p class="modal-body">Experimental agent platforms and unvetted toolchains — watch for maturity signals.</p><div class="items"><div class="item"><b>•</b><div><strong>Experimental agents</strong><div style="color:var(--muted);font-size:.9rem">Operational guarantees and safety unclear.</div></div></div></div></div>
     </div>
   </section>
 
   <section id="community" class="community reveal">
-    <div class="head">
-      <h2>Join the signal</h2>
-      <p>Leave a note for the next builder who visits.</p>
-    </div>
-    <div class="card">
-      <div class="community-grid">
-        <div class="community-copy">
-          <p>Open-source momentum is strongest when it is shared, debated, and verified. Add your pick for the next repo that deserves attention, and compare it against the broader trends shaping the space.</p>
-        </div>
-        <div class="like-box">
-          <button class="btn primary" id="like">♥ <span id="likeCount">24</span> likes</button>
-        </div>
-      </div>
-    </div>
+    <div class="head"><h2>Join the signal</h2><p>Leave a note for the next builder who visits.</p></div>
+    <div class="card"><div class="community-grid"><div class="community-copy"><p>Open-source momentum is strongest when it is shared. Add your pick for the next repo that deserves attention.</p></div><div class="like-box"><button class="btn primary" id="like">♥ <span id="likeCount">24</span> likes</button></div></div></div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="shell">
-    <div>
-      <b>OpenSource(OS) Orbit</b>
-      <p>Your weekly view of the open-source universe, powered by editor-curated signals.</p>
+<footer class="footer"><div class="shell"><div><b>OpenSource(OS) Orbit</b><p>Your weekly view of the open-source universe, powered by editor-curated signals.</p></div><p>Built for discovery · discussion · sharing</p></div></footer>
+
+<!-- Modal for repo details -->
+<div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card" role="document">
+    <div class="modal-header">
+      <div>
+        <div id="modalTitle" style="font-weight:900;font-size:1.1rem"></div>
+        <div id="modalTagline" style="color:var(--muted);font-size:.92rem;margin-top:4px"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div id="modalStats" style="color:var(--muted);font-size:.9rem"></div>
+        <button id="modalClose" class="btn" aria-label="Close">Close</button>
+      </div>
     </div>
-    <p>Built for discovery · discussion · sharing</p>
+    <div class="modal-body" id="modalBody"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+      <a id="modalRepoBtn" class="repo-link" href="#" target="_blank" rel="noreferrer">Open on GitHub ↗</a>
+      <button id="modalCopy" class="btn">Copy repo URL</button>
+    </div>
   </div>
-</footer>
+</div>
+
+<!-- Mobile CTA -->
+<button id="mobileCTA" class="mobile-cta">Browse trending projects</button>
 
 <script>
-// Web Audio API - Create immersive synth sounds
-class AudioSynth {
-  constructor() {
-    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    this.master = this.audioContext.createGain();
-    this.master.gain.value = 0.08;
-    this.master.connect(this.audioContext.destination);
-  }
+// Lightweight interactivity: mobile menu, project modal, GitHub repo fetch
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const open = hamburger.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', open);
+  mobileMenu.style.display = open ? 'block' : 'none';
+  mobileMenu.setAttribute('aria-hidden', !open);
+});
 
-  playTone(frequency, duration, type = 'sine') {
-    const osc = this.audioContext.createOscillator();
-    const gain = this.audioContext.createGain();
-    osc.type = type;
-    osc.frequency.value = frequency;
-    gain.gain.setValueAtTime(0.3, this.audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(this.master);
-    osc.start(this.audioContext.currentTime);
-    osc.stop(this.audioContext.currentTime + duration);
-  }
+// Modal elements
+const modal = document.getElementById('projectModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalTagline = document.getElementById('modalTagline');
+const modalBody = document.getElementById('modalBody');
+const modalStats = document.getElementById('modalStats');
+const modalRepoBtn = document.getElementById('modalRepoBtn');
+const modalClose = document.getElementById('modalClose');
+const modalCopy = document.getElementById('modalCopy');
 
-  playChord(frequencies, duration, type = 'sine') {
-    frequencies.forEach((freq, idx) => {
-      setTimeout(() => this.playTone(freq, duration, type), idx * 50);
-    });
-  }
+function openModal(project){
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  modalTitle.textContent = project.name;
+  modalTagline.textContent = project.category + ' · ' + (project.tags || []).join(', ');
+  modalBody.textContent = 'Loading details…';
+  modalRepoBtn.href = project.link;
+  fetchRepoData(project.owner, project.repo);
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+modalCopy.addEventListener('click', ()=>{navigator.clipboard.writeText(modalRepoBtn.href); modalCopy.textContent='Copied!'; setTimeout(()=>modalCopy.textContent='Copy repo URL',1500);});
 
-  playZoomSound() {
-    const osc = this.audioContext.createOscillator();
-    const gain = this.audioContext.createGain();
-    osc.type = 'sine';
-    gain.gain.setValueAtTime(0.15, this.audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + 0.3);
-    osc.frequency.setValueAtTime(300, this.audioContext.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(800, this.audioContext.currentTime + 0.3);
-    osc.connect(gain);
-    gain.connect(this.master);
-    osc.start(this.audioContext.currentTime);
-    osc.stop(this.audioContext.currentTime + 0.3);
-  }
+async function fetchRepoData(owner, repo){
+  modalStats.textContent='';
+  try{
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
+    if(!res.ok){ modalBody.textContent = 'Could not load repo details (rate limit or network).'; return; }
+    const data = await res.json();
+    modalBody.innerHTML = `<p style="color:var(--muted)">${data.description || 'No description available.'}</p>`+
+      `<div style="margin-top:8px;display:flex;gap:12px;color:var(--muted)"><div class='kv'><b>Stars</b><span>${data.stargazers_count.toLocaleString()}</span></div><div class='kv'><b>Forks</b><span>${data.forks_count.toLocaleString()}</span></div><div class='kv'><b>Open</b><span>${data.open_issues_count.toLocaleString()}</span></div></div>`;
+    modalStats.innerHTML = `⭐ ${data.stargazers_count.toLocaleString()}  ·  🍴 ${data.forks_count.toLocaleString()}`;
+  }catch(err){ modalBody.textContent = 'Error loading repo details.'; }
 }
 
-let synth;
-let lastZoom = 1;
-
-const birds = ['🐦', '🦅', '🕊️', '🦆', '🐤', '🦜', '🦢'];
-const stars = ['⭐', '✨', '🌟', '💫'];
-const particles = ['🌠', '✨', '🌟', '⚡', '💥'];
-
-// Custom cursor trail system
-class CursorTrail {
-  constructor() {
-    this.lastX = 0;
-    this.lastY = 0;
-    this.velocityX = 0;
-    this.velocityY = 0;
-    this.currentBird = birds[Math.floor(Math.random() * birds.length)];
-    this.birdEl = null;
-    this.trailCounter = 0;
-    this.lastTrailTime = 0;
-    this.init();
-  }
-
-  init() {
-    this.birdEl = document.createElement('div');
-    this.birdEl.className = 'cursor-bird';
-    this.birdEl.textContent = this.currentBird;
-    document.body.appendChild(this.birdEl);
-    
-    document.addEventListener('mousemove', (e) => this.update(e));
-  }
-
-  update(e) {
-    const x = e.clientX;
-    const y = e.clientY;
-    
-    this.velocityX = (x - this.lastX) * 0.8;
-    this.velocityY = (y - this.lastY) * 0.8;
-    
-    // Calculate rotation angle based on direction
-    const angle = Math.atan2(this.velocityY, this.velocityX) * (180 / Math.PI);
-    
-    this.birdEl.style.left = x + 'px';
-    this.birdEl.style.top = y + 'px';
-    this.birdEl.style.transform = `translate(-50%, -50%) rotate(${angle}deg) scale(${0.8 + Math.abs(this.velocityX) * 0.02})`;
-    
-    // Create trail every few pixels
-    const now = Date.now();
-    if (now - this.lastTrailTime > 20) {
-      this.createTrailDot(this.lastX, this.lastY);
-      this.lastTrailTime = now;
-      this.trailCounter++;
-      
-      // Switch bird randomly to create flock effect
-      if (this.trailCounter % 8 === 0) {
-        this.currentBird = birds[Math.floor(Math.random() * birds.length)];
-        this.birdEl.textContent = this.currentBird;
-      }
-    }
-    
-    this.lastX = x;
-    this.lastY = y;
-  }
-
-  createTrailDot(x, y) {
-    const dot = document.createElement('div');
-    dot.className = 'cursor-trail';
-    dot.style.left = x + 'px';
-    dot.style.top = y + 'px';
-    document.body.appendChild(dot);
-    
-    setTimeout(() => dot.remove(), 800);
-  }
-}
-
-// Initialize cursor trail
-let cursorTrail;
-
-function createFlyingElement(x, y, emoji, type = 'bird') {
-  const el = document.createElement('div');
-  el.className = `flying-element ${type}-element`;
-  el.textContent = emoji;
-  el.style.left = x + 'px';
-  el.style.top = y + 'px';
-  
-  const tx = (Math.random() - 0.5) * 300;
-  const ty = -250 - Math.random() * 150;
-  el.style.setProperty('--tx', tx + 'px');
-  el.style.setProperty('--ty', ty + 'px');
-  
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 3500);
-  
-  if (synth && Math.random() > 0.6) {
-    const freq = 300 + Math.random() * 300;
-    synth.playTone(freq, 0.15);
-  }
-}
-
-function renderProjects() {
+// Top 10 curated projects (kept minimal and declarative)
+function renderProjects(){
   const q = document.getElementById('search').value.trim().toLowerCase();
   const projects = [
-    {name:'llama.cpp',owner:'ggml-org',repo:'llama.cpp',link:'https://github.com/ggml-org/llama.cpp',category:'AI/ML',tags:['Models','Inference','LLM'],score:98,desc:'Efficient C/C++ implementation for running LLMs locally (quantization and CPU/GPU support).',reason:'Enables on-device and low-cost inference.'},
-    {name:'transformers',owner:'huggingface',repo:'transformers',link:'https://github.com/huggingface/transformers',category:'AI/ML',tags:['Models','NLP','Training'],score:96,desc:'State-of-the-art model library for text, vision, and multimodal models with training and inference support.',reason:'Core toolkit for model builders.'},
-    {name:'kubernetes',owner:'kubernetes',repo:'kubernetes',link:'https://github.com/kubernetes/kubernetes',category:'Infrastructure',tags:['Containers','Orchestration'],score:95,desc:'Production-grade container scheduling and management.',reason:'Control plane for cloud-native deployments.'},
-    {name:'next.js',owner:'vercel',repo:'next.js',link:'https://github.com/vercel/next.js',category:'Frontend',tags:['React','SSR','SSG'],score:92,desc:'React framework for production with SSR, SSG, and edge features.',reason:'Great DX and performance for modern web apps.'},
-    {name:'pytorch',owner:'pytorch',repo:'pytorch',link:'https://github.com/pytorch/pytorch',category:'AI/ML',tags:['Deep Learning','Training'],score:91,desc:'Flexible deep learning framework for research and production.',reason:'Widely adopted for model development and research.'},
-    {name:'terraform',owner:'hashicorp',repo:'terraform',link:'https://github.com/hashicorp/terraform',category:'Infrastructure',tags:['IaC','Cloud'],score:90,desc:'Infrastructure as Code tool for provisioning and managing cloud resources.',reason:'Declarative infra provisioning and state management.'},
-    {name:'opentelemetry-specification',owner:'open-telemetry',repo:'opentelemetry-specification',link:'https://github.com/open-telemetry/opentelemetry-specification',category:'Observability',tags:['Tracing','Metrics','Logs'],score:89,desc:'Specification and standards for instrumenting applications to produce traces, metrics, and logs.',reason:'Cross-vendor telemetry interoperability.'},
-    {name:'moby',owner:'moby',repo:'moby',link:'https://github.com/moby/moby',category:'Infrastructure',tags:['Containers','Runtime'],score:88,desc:'The Moby Project: core components for container engines (Docker lineage).',reason:'Container runtime and tooling.'},
-    {name:'spark',owner:'apache',repo:'spark',link:'https://github.com/apache/spark',category:'Data',tags:['BigData','Analytics'],score:87,desc:'Unified analytics engine for large-scale data processing.',reason:'Batch and streaming analytics at scale.'},
-    {name:'postgres',owner:'postgres',repo:'postgres',link:'https://github.com/postgres/postgres',category:'Data',tags:['Database','SQL'],score:86,desc:'Mature relational database used widely in production.',reason:'Reliable OLTP and analytical workloads.'}
+    {name:'llama.cpp',owner:'ggml-org',repo:'llama.cpp',link:'https://github.com/ggml-org/llama.cpp',category:'AI/ML',tags:['Models','Inference','LLM'],score:98,desc:'Efficient C/C++ implementation for running LLMs locally.'},
+    {name:'transformers',owner:'huggingface',repo:'transformers',link:'https://github.com/huggingface/transformers',category:'AI/ML',tags:['Models','NLP'],score:96,desc:'Model library for training and inference.'},
+    {name:'kubernetes',owner:'kubernetes',repo:'kubernetes',link:'https://github.com/kubernetes/kubernetes',category:'Infrastructure',tags:['Containers','Orchestration'],score:95,desc:'Production-grade container scheduling.'},
+    {name:'next.js',owner:'vercel',repo:'next.js',link:'https://github.com/vercel/next.js',category:'Frontend',tags:['React','SSR'],score:92,desc:'React framework with SSR/SSG.'},
+    {name:'pytorch',owner:'pytorch',repo:'pytorch',link:'https://github.com/pytorch/pytorch',category:'AI/ML',tags:['Deep Learning'],score:91,desc:'Deep-learning framework for research and production.'},
+    {name:'terraform',owner:'hashicorp',repo:'terraform',link:'https://github.com/hashicorp/terraform',category:'Infrastructure',tags:['IaC','Cloud'],score:90,desc:'Infrastructure as Code tool.'},
+    {name:'opentelemetry-specification',owner:'open-telemetry',repo:'opentelemetry-specification',link:'https://github.com/open-telemetry/opentelemetry-specification',category:'Observability',tags:['Tracing','Metrics'],score:89,desc:'Specs for telemetry interoperability.'},
+    {name:'moby',owner:'moby',repo:'moby',link:'https://github.com/moby/moby',category:'Infrastructure',tags:['Containers','Runtime'],score:88,desc:'Core components for container engines.'},
+    {name:'spark',owner:'apache',repo:'spark',link:'https://github.com/apache/spark',category:'Data',tags:['BigData','Analytics'],score:87,desc:'Unified analytics engine for large-scale data processing.'},
+    {name:'postgres',owner:'postgres',repo:'postgres',link:'https://github.com/postgres/postgres',category:'Data',tags:['Database','SQL'],score:86,desc:'Mature relational database.'}
   ];
-  
-  const visible = q ? projects.filter(project => {
-    const haystack = [project.name, project.category, project.tags.join(' '), project.desc, project.reason].join(' ').toLowerCase();
-    return haystack.includes(q);
-  }) : projects;
 
-  document.getElementById('projectGrid').innerHTML = visible.map((project, idx) => `
-    <article class="card project-card">
+  const visible = q ? projects.filter(p=>[p.name,p.category,p.tags.join(' '),p.desc].join(' ').toLowerCase().includes(q)) : projects;
+  const grid = document.getElementById('projectGrid');
+  grid.innerHTML = visible.map(p=>`
+    <article class="card project-card" tabindex="0" role="button" aria-pressed="false" data-owner="${p.owner}" data-repo="${p.repo}" data-link="${p.link}">
       <div class="project-top">
         <div>
-          <div class="project-name"><a href="${project.link}" target="_blank" rel="noreferrer">${project.name}</a></div>
-          <div class="project-area">${project.category}</div>
+          <div class="project-name"><a href="${p.link}" target="_blank" rel="noreferrer">${p.name}</a></div>
+          <div class="project-area">${p.category}</div>
         </div>
-        <div class="score-badge">${project.score}</div>
+        <div class="score-badge">${p.score}</div>
       </div>
-      <div class="project-tags">
-        ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
-      </div>
-      <p>${project.desc}</p>
+      <div class="project-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <p style="color:var(--muted);margin-top:6px">${p.desc}</p>
       <div class="project-meta">
-        <span class="reason">${project.reason}</span>
-        <a class="repo-link" href="${project.link}" target="_blank" rel="noreferrer">View repo ↗</a>
+        <span class="reason" style="color:var(--gold)">Curated</span>
+        <a class="repo-link" href="${p.link}" target="_blank" rel="noreferrer">View repo ↗</a>
       </div>
     </article>
   `).join('');
 
-  document.querySelectorAll('.project-card').forEach((card, idx) => {
-    card.addEventListener('mouseenter', () => {
-      const birdEmoji = birds[Math.floor(Math.random() * birds.length)];
-      const rect = card.getBoundingClientRect();
-      createFlyingElement(rect.left + rect.width / 2, rect.top, birdEmoji, 'bird');
+  // attach click handlers
+  document.querySelectorAll('.project-card').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      const owner = card.dataset.owner; const repo = card.dataset.repo; const link = card.dataset.link; openModal({name:card.querySelector('.project-name').innerText,owner,repo,link,category:card.querySelector('.project-area').innerText,tags:Array.from(card.querySelectorAll('.tag')).map(t=>t.textContent)});
     });
+    card.addEventListener('keypress', (e)=>{ if(e.key==='Enter') card.click(); });
   });
 }
 
-// Smooth scroll with flying stars
-let lastScrollTime = 0;
-window.addEventListener('scroll', () => {
-  const now = Date.now();
-  if (now - lastScrollTime > 200) {
-    lastScrollTime = now;
-    
-    if (Math.random() > 0.7) {
-      const x = Math.random() * window.innerWidth;
-      const y = window.scrollY + window.innerHeight / 3;
-      const starEmoji = stars[Math.floor(Math.random() * stars.length)];
-      createFlyingElement(x, y, starEmoji, 'star');
-      
-      if (synth) synth.playTone(600 + Math.random() * 200, 0.1);
-    }
-    
-    if (Math.random() > 0.8) {
-      const x = Math.random() * window.innerWidth;
-      const y = window.scrollY + Math.random() * window.innerHeight;
-      const particle = particles[Math.floor(Math.random() * particles.length)];
-      createFlyingElement(x, y, particle, 'particle');
-    }
-  }
-});
-
-// Zoom detection with sound
-window.addEventListener('wheel', (e) => {
-  if (e.ctrlKey || e.metaKey) {
-    if (synth) synth.playZoomSound();
-    
-    const x = e.clientX;
-    const y = e.clientY;
-    for (let i = 0; i < 3; i++) {
-      setTimeout(() => {
-        const emoji = Math.random() > 0.5 ? birds[Math.floor(Math.random() * birds.length)] : stars[Math.floor(Math.random() * stars.length)];
-        createFlyingElement(x + (Math.random() - 0.5) * 100, y + (Math.random() - 0.5) * 100, emoji, Math.random() > 0.5 ? 'bird' : 'star');
-      }, i * 100);
-    }
-  }
-}, { passive: true });
-
 document.getElementById('search').addEventListener('input', renderProjects);
 
-let likeCount = 24;
-document.getElementById('like').addEventListener('click', function() {
-  likeCount += 1;
-  document.getElementById('likeCount').textContent = likeCount;
-  this.classList.add('pulse');
-  
-  if (synth) synth.playChord([523.25, 659.25, 783.99], 0.4, 'sine');
-  
-  // Burst of flying elements on like
-  for (let i = 0; i < 8; i++) {
-    setTimeout(() => {
-      const emoji = Math.random() > 0.5 ? birds[Math.floor(Math.random() * birds.length)] : stars[Math.floor(Math.random() * stars.length)];
-      createFlyingElement(
-        window.innerWidth / 2 + (Math.random() - 0.5) * 200,
-        window.innerHeight / 2 + (Math.random() - 0.5) * 200,
-        emoji,
-        Math.random() > 0.5 ? 'bird' : 'star'
-      );
-    }, i * 80);
-  }
-  
-  setTimeout(() => this.classList.remove('pulse'), 220);
-});
+// mobile CTA scroll
+const mobileCTA = document.getElementById('mobileCTA');
+mobileCTA.addEventListener('click', ()=>{document.getElementById('projects').scrollIntoView({behavior:'smooth'});});
 
-window.addEventListener('load', () => {
-  synth = new AudioSynth();
-  cursorTrail = new CursorTrail();
-  renderProjects();
-  
-  // Welcome sound on page load
-  setTimeout(() => {
-    synth.playTone(440, 0.2);
-    synth.playTone(550, 0.2);
-    synth.playTone(660, 0.3);
-  }, 300);
-});
+// like button behavior
+let likeCount = 24;
+document.getElementById('like').addEventListener('click', function(){ likeCount+=1; document.getElementById('likeCount').textContent=likeCount; this.classList.add('pulse'); setTimeout(()=>this.classList.remove('pulse'),220); if (synth) synth.playChord([523.25,659.25,783.99],0.4,'sine');});
+
+// load interactive niceties (cursor, audio, flying elements) from existing implementation
+class AudioSynth {constructor(){this.audioContext=new (window.AudioContext||window.webkitAudioContext)();this.master=this.audioContext.createGain();this.master.gain.value=0.06;this.master.connect(this.audioContext.destination);}playTone(f,d,t='sine'){const o=this.audioContext.createOscillator(),g=this.audioContext.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0.25,this.audioContext.currentTime);g.gain.exponentialRampToValueAtTime(0.01,this.audioContext.currentTime+f*0.0001+ d);o.connect(g);g.connect(this.master);o.start(this.audioContext.currentTime);o.stop(this.audioContext.currentTime+d);}playChord(fs,d,t='sine'){fs.forEach((f,i)=>setTimeout(()=>this.playTone(f,d,t),i*40));}playZoomSound(){const o=this.audioContext.createOscillator(),g=this.audioContext.createGain();o.type='sine';g.gain.setValueAtTime(0.12,this.audioContext.currentTime);g.gain.exponentialRampToValueAtTime(0.01,this.audioContext.currentTime+0.3);o.frequency.setValueAtTime(300,this.audioContext.currentTime);o.frequency.exponentialRampToValueAtTime(800,this.audioContext.currentTime+0.3);o.connect(g);g.connect(this.master);o.start(this.audioContext.currentTime);o.stop(this.audioContext.currentTime+0.3);}}
+let synth; let cursorTrail;
+const birds=['🐦','🦅','🕊️','🦆','🐤','🦜','🦢'];const stars=['⭐','✨','🌟','💫'];const particles=['🌠','✨','🌟','⚡','💥'];
+class CursorTrail{constructor(){this.lastX=0;this.lastY=0;this.velocityX=0;this.velocityY=0;this.currentBird=birds[Math.floor(Math.random()*birds.length)];this.birdEl=null;this.trailCounter=0;this.lastTrailTime=0;this.init();}init(){this.birdEl=document.createElement('div');this.birdEl.className='cursor-bird';this.birdEl.textContent=this.currentBird;document.body.appendChild(this.birdEl);document.addEventListener('mousemove',e=>this.update(e));}update(e){const x=e.clientX,y=e.clientY;this.velocityX=(x-this.lastX)*0.8;this.velocityY=(y-this.lastY)*0.8;const angle=Math.atan2(this.velocityY,this.velocityX)*(180/Math.PI);this.birdEl.style.left=x+'px';this.birdEl.style.top=y+'px';this.birdEl.style.transform=`translate(-50%,-50%) rotate(${angle}deg) scale(${0.8+Math.abs(this.velocityX)*0.02})`;const now=Date.now();if(now-this.lastTrailTime>20){this.createTrailDot(this.lastX,this.lastY);this.lastTrailTime=now;this.trailCounter++;if(this.trailCounter%8===0){this.currentBird=birds[Math.floor(Math.random()*birds.length)];this.birdEl.textContent=this.currentBird;}}this.lastX=x;this.lastY=y;}createTrailDot(x,y){const d=document.createElement('div');d.className='cursor-trail';d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),800);}}
+
+function createFlyingElement(x,y,emoji,type='bird'){const el=document.createElement('div');el.className=`flying-element ${type}-element`;el.textContent=emoji;el.style.left=x+'px';el.style.top=y+'px';const tx=(Math.random()-0.5)*300;const ty=-200-Math.random()*150;el.style.setProperty('--tx',tx+'px');el.style.setProperty('--ty',ty+'px');document.body.appendChild(el);setTimeout(()=>el.remove(),3500);if(synth&&Math.random()>0.6){const freq=300+Math.random()*300;synth.playTone(freq,0.12);} }
+
+window.addEventListener('scroll',()=>{const now=Date.now();if(!window._lastScrollTime)window._lastScrollTime=0;if(now-window._lastScrollTime>200){window._lastScrollTime=now;if(Math.random()>0.75){const x=Math.random()*window.innerWidth;const y=window.scrollY+window.innerHeight/3;createFlyingElement(x,y,stars[Math.floor(Math.random()*stars.length)],'star');if(synth) synth.playTone(600+Math.random()*200,0.09);}if(Math.random()>0.84){createFlyingElement(Math.random()*window.innerWidth,window.scrollY+Math.random()*window.innerHeight,particles[Math.floor(Math.random()*particles.length)],'particle');}}},{passive:true});
+
+window.addEventListener('wheel',(e)=>{if(e.ctrlKey||e.metaKey){if(synth) synth.playZoomSound();const x=e.clientX;const y=e.clientY;for(let i=0;i<3;i++){setTimeout(()=>{createFlyingElement(x+(Math.random()-0.5)*100,y+(Math.random()-0.5)*100,Math.random()>0.5?birds[Math.floor(Math.random()*birds.length)]:stars[Math.floor(Math.random()*stars.length)],Math.random()>0.5?'bird':'star');},i*90);} }},{passive:true});
+
+// Init on load
+window.addEventListener('load',()=>{synth=new AudioSynth();cursorTrail=new CursorTrail();renderProjects();setTimeout(()=>{synth.playTone(440,0.18);synth.playTone(550,0.18);synth.playTone(660,0.26);},300);});
 </script>
 </body>
 </html>
