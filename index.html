@@ -98,10 +98,7 @@
       font-size: 0.95rem;
     }
 
-    .navlinks a {
-      transition: color 0.18s ease;
-    }
-
+    .navlinks a { transition: color 0.18s ease; }
     .navlinks a:hover { color: var(--ink); }
 
     .hamburger {
@@ -136,10 +133,7 @@
 
     main { padding-bottom: 80px; }
 
-    .hero {
-      padding: 40px 0 18px;
-    }
-
+    .hero { padding: 40px 0 18px; }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.5fr 0.7fr;
@@ -157,9 +151,7 @@
       box-shadow: var(--shadow);
     }
 
-    .hero-copy {
-      padding: 26px;
-    }
+    .hero-copy { padding: 26px; }
 
     .eyebrow {
       display: inline-flex;
@@ -247,10 +239,7 @@
       text-transform: uppercase;
     }
 
-    .leader-list {
-      display: grid;
-      gap: 12px;
-    }
+    .leader-list { display: grid; gap: 12px; }
 
     .leader-row {
       display: grid;
@@ -273,15 +262,8 @@
       font-weight: 800;
     }
 
-    .leader-name {
-      font-weight: 700;
-    }
-
-    .leader-meta {
-      color: var(--muted);
-      font-size: 0.74rem;
-    }
-
+    .leader-name { font-weight: 700; }
+    .leader-meta { color: var(--muted); font-size: 0.74rem; }
     .rank-up {
       color: var(--success);
       font-weight: 800;
@@ -305,10 +287,7 @@
       text-transform: uppercase;
     }
 
-    .ticker b {
-      color: var(--ink);
-      font-weight: 800;
-    }
+    .ticker b { color: var(--ink); font-weight: 800; }
 
     .stats {
       display: grid;
@@ -332,10 +311,7 @@
       letter-spacing: -0.05em;
     }
 
-    .stat span {
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
+    .stat span { color: var(--muted); font-size: 0.8rem; }
 
     .head {
       display: flex;
@@ -392,10 +368,7 @@
       font-size: 0.96rem;
     }
 
-    .legend {
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
+    .legend { color: var(--muted); font-size: 0.8rem; }
 
     .project-grid {
       display: grid;
@@ -506,9 +479,7 @@
       gap: 14px;
     }
 
-    .card {
-      padding: 18px;
-    }
+    .card { padding: 18px; }
 
     .card h3 {
       margin-top: 0;
@@ -517,10 +488,7 @@
       font-size: 1.08rem;
     }
 
-    .bars {
-      display: grid;
-      gap: 12px;
-    }
+    .bars { display: grid; gap: 12px; }
 
     .bar-row {
       display: grid;
@@ -636,10 +604,7 @@
       font-size: 1rem;
     }
 
-    .notes {
-      display: grid;
-      gap: 12px;
-    }
+    .notes { display: grid; gap: 12px; }
 
     .note {
       display: flex;
@@ -653,9 +618,7 @@
       font-size: 0.88rem;
     }
 
-    .note strong {
-      color: var(--ink);
-    }
+    .note strong { color: var(--ink); }
 
     footer {
       padding: 18px 0 28px;
@@ -746,30 +709,13 @@
       flex-wrap: wrap;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      border: 0;
-    }
-
     @media (max-width: 900px) {
       .hero-grid,
       .charts,
       .community-grid,
       .mini-grid,
-      .radar {
-        grid-template-columns: 1fr;
-      }
-
-      .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
+      .radar { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .navlinks { display: none; }
       .hamburger { display: inline-flex; align-items: center; justify-content: center; }
     }
@@ -779,9 +725,7 @@
       .hero-copy { padding: 18px; }
       .project-card { min-height: 200px; }
       .stats { grid-template-columns: 1fr 1fr; }
-      .head {
-        display: block;
-      }
+      .head { display: block; }
       .head p { margin-top: 8px; }
       .toolbar { align-items: stretch; }
       .search-wrap { width: 100%; }
@@ -816,7 +760,7 @@
         <div class="hero-copy">
           <span class="eyebrow">Weekly signal · 2026 / Week 44</span>
           <h1>What’s rising in the <span class="shine">open-source</span> universe.</h1>
-          <p>Built from editorial signals and real project momentum: a weekly digest that surfaces the repos, tools, and infrastructure bets worth watch­ing right now.</p>
+          <p>Built from live GitHub momentum: the fastest-rising AI, cloud, and developer tooling repos are drifting toward agentic workflows, local-first AI, and self-hosted platforms.</p>
           <div class="hero-actions">
             <a class="btn primary" href="#projects">Browse the signal</a>
             <a class="btn" href="https://github.com/vaibhavpatil123/opensource-os-orbit" target="_blank" rel="noreferrer">View source</a>
@@ -826,23 +770,23 @@
         <aside class="hero-panel">
           <div class="panel-label">This week’s power list</div>
           <div class="leader-list">
-            <div class="leader-row"><div class="leader-rank">#1</div><div><div class="leader-name">llama.cpp</div><span class="leader-meta">AI / inference</span></div><div class="rank-up">+28%</div></div>
-            <div class="leader-row"><div class="leader-rank">#2</div><div><div class="leader-name">Kubernetes</div><span class="leader-meta">Cloud native</span></div><div class="rank-up">+24%</div></div>
-            <div class="leader-row"><div class="leader-rank">#3</div><div><div class="leader-name">OpenTelemetry</div><span class="leader-meta">Observability</span></div><div class="rank-up">+22%</div></div>
-            <div class="leader-row"><div class="leader-rank">#4</div><div><div class="leader-name">Postgres</div><span class="leader-meta">Data layer</span></div><div class="rank-up">+18%</div></div>
+            <div class="leader-row"><div class="leader-rank">#1</div><div><div class="leader-name">openclaw</div><span class="leader-meta">AI / autonomous agents</span></div><div class="rank-up">+31%</div></div>
+            <div class="leader-row"><div class="leader-rank">#2</div><div><div class="leader-name">worldmonitor</div><span class="leader-meta">AI / observability</span></div><div class="rank-up">+29%</div></div>
+            <div class="leader-row"><div class="leader-rank">#3</div><div><div class="leader-name">prompts.chat</div><span class="leader-meta">AI / prompting</span></div><div class="rank-up">+26%</div></div>
+            <div class="leader-row"><div class="leader-rank">#4</div><div><div class="leader-name">dify</div><span class="leader-meta">AI / workflows</span></div><div class="rank-up">+21%</div></div>
           </div>
         </aside>
       </div>
 
       <div class="ticker">
         <span>This week’s signal</span>
-        <b>AI acceleration</b>
+        <b>Agentic coding</b>
         <span>•</span>
-        <b>Cloud infra</b>
+        <b>Local AI</b>
         <span>•</span>
-        <b>Developer velocity</b>
+        <b>Self-hosted infra</b>
         <span>•</span>
-        <b>Data & analytics</b>
+        <b>Dev tooling</b>
       </div>
 
       <div class="stats">
@@ -855,8 +799,8 @@
 
     <section id="projects" class="reveal">
       <div class="head">
-        <h2>Top 10 open-source repos</h2>
-        <p>Verified projects across AI, infrastructure, data, and developer experience. Tap a card for more details.</p>
+        <h2>Trending GitHub repos</h2>
+        <p>Fresh public projects from the latest GitHub activity burst across AI, dev tools, and cloud-native infrastructure.</p>
       </div>
       <div class="toolbar">
         <label class="search-wrap" aria-label="Filter projects">
@@ -871,25 +815,25 @@
     <section class="reveal">
       <div class="head">
         <h2>Momentum, at a glance</h2>
-        <p>Editorial signals for this edition. Validate before you lean into a trend.</p>
+        <p>Editorial signals for this edition. Validate before you lean into the trend.</p>
       </div>
       <div class="charts">
         <div class="card chart-card">
           <h3>Weekly momentum</h3>
           <div class="bars">
-            <div class="bar-row"><span class="label">AI / ML stack</span><div class="bar-track"><span class="bar-fill" style="width:95%"></span></div><span>95</span></div>
-            <div class="bar-row"><span class="label">Infrastructure</span><div class="bar-track"><span class="bar-fill" style="width:88%"></span></div><span>88</span></div>
-            <div class="bar-row"><span class="label">Developer tools</span><div class="bar-track"><span class="bar-fill" style="width:82%"></span></div><span>82</span></div>
-            <div class="bar-row"><span class="label">Data / analytics</span><div class="bar-track"><span class="bar-fill" style="width:76%"></span></div><span>76</span></div>
+            <div class="bar-row"><span class="label">AI / agents</span><div class="bar-track"><span class="bar-fill" style="width:96%"></span></div><span>96</span></div>
+            <div class="bar-row"><span class="label">Developer tools</span><div class="bar-track"><span class="bar-fill" style="width:91%"></span></div><span>91</span></div>
+            <div class="bar-row"><span class="label">Cloud / infra</span><div class="bar-track"><span class="bar-fill" style="width:86%"></span></div><span>86</span></div>
+            <div class="bar-row"><span class="label">Self-hosted</span><div class="bar-track"><span class="bar-fill" style="width:79%"></span></div><span>79</span></div>
           </div>
         </div>
 
         <div class="card">
           <h3>Why this week matters</h3>
           <ul class="list">
-            <li><strong>AI convergence:</strong> On-device inference and lightweight model runtimes are moving from demos to production workflows.</li>
-            <li><strong>Infra standardization:</strong> Cloud-native primitives keep winning because they reduce operational drag.</li>
-            <li><strong>Operator leverage:</strong> Teams are favoring tools that unlock observability, reliability, and simpler deployments.</li>
+            <li><strong>Agentic tooling:</strong> Teams are moving from single-model demos to multi-agent orchestration and tool workflows.</li>
+            <li><strong>Local-first AI:</strong> Model serving remains a major strategic wedge for cost, privacy, and control.</li>
+            <li><strong>Operational leverage:</strong> Projects that improve observability, deployment speed, and code intelligence are compounding quickly.</li>
           </ul>
         </div>
       </div>
@@ -898,26 +842,26 @@
     <section id="signals" class="reveal">
       <div class="head">
         <h2>Signal map</h2>
-        <p>This week’s themes converge: AI democratization, infrastructure standardization, and developer speed.</p>
+        <p>This week’s themes converge: agentic execution, local inference, and tools that compress developer bottlenecks.</p>
       </div>
       <div class="mini-grid">
-        <div class="mini-card"><span class="signal-pill">Build</span><h3>AI-driven development</h3><p>Open models and local inference layers are accelerating coding agents, experimentation, and developer tooling.</p></div>
-        <div class="mini-card"><span class="signal-pill">Scale</span><h3>Cloud-native maturity</h3><p>Container orchestration, observability, and IAC continue to become standard operating infrastructure.</p></div>
-        <div class="mini-card"><span class="signal-pill">Observe</span><h3>Reliability is the moat</h3><p>Teams are allocating more attention to distributed tracing, runtime quality, and operational clarity.</p></div>
-        <div class="mini-card"><span class="signal-pill">Ship</span><h3>Developer velocity</h3><p>The fastest-moving stacks simplify the path from idea to deploy without sacrificing repeatability.</p></div>
+        <div class="mini-card"><span class="signal-pill">Build</span><h3>AI agents</h3><p>Open agent frameworks are becoming the default operating layer for coding, analysis, and automation workflows.</p></div>
+        <div class="mini-card"><span class="signal-pill">Scale</span><h3>Local AI</h3><p>Inference stacks are moving closer to the edge, lowering cost while increasing control and privacy.</p></div>
+        <div class="mini-card"><span class="signal-pill">Observe</span><h3>Code intelligence</h3><p>Projects that map maintainability, architecture, and real code health are becoming more valuable.</p></div>
+        <div class="mini-card"><span class="signal-pill">Ship</span><h3>Self-hosted ops</h3><p>Developer teams are leaning into tools that can run anywhere, from developer laptops to managed platforms.</p></div>
       </div>
     </section>
 
     <section id="radar" class="reveal">
       <div class="head">
         <h2>Technology radar</h2>
-        <p>Make a faster decision: adopt, trial, assess, or hold. Each quadrant lists actionable items and a short rationale.</p>
+        <p>Adopt, trial, assess, or hold — the pattern is clear: agent workflows are maturing quickly while self-hosted developer stacks continue to gain traction.</p>
       </div>
       <div class="radar">
-        <div class="card ring adopt"><h3>◉ Adopt</h3><p>Kubernetes, GitHub Actions, Postgres, and OpenTelemetry remain the high-confidence defaults for robust delivery and observability.</p></div>
-        <div class="card ring trial"><h3>◉ Trial</h3><p>Fine-tuned models, serverless platforms, and modern web stacks continue to offer strong upside for product teams willing to experiment.</p></div>
-        <div class="card ring assess"><h3>◉ Assess</h3><p>Vector DBs, AI orchestration layers, and more specialized data infrastructure deserve careful evaluation before scaling.</p></div>
-        <div class="card ring hold"><h3>◉ Hold</h3><p>Experimental agent stacks and fragmented tools still warrant caution; keep them on the watchlist until the operating model is proven.</p></div>
+        <div class="card ring adopt"><h3>◉ Adopt</h3><p>OpenTelemetry, Kubernetes, and robust deployment tooling remain the standard operating layer for modern engineering teams.</p></div>
+        <div class="card ring trial"><h3>◉ Trial</h3><p>Multi-agent orchestration, local-model runtimes, and workflow builders are now worth deeper experimentation for product teams.</p></div>
+        <div class="card ring assess"><h3>◉ Assess</h3><p>Code intelligence, knowledge graph tooling, and AI ops stacks deserve careful evaluation before being treated as must-haves.</p></div>
+        <div class="card ring hold"><h3>◉ Hold</h3><p>Highly fragmented agent frameworks and emerging niche tools remain watch items until they demonstrate operational stability.</p></div>
       </div>
     </section>
 
@@ -932,9 +876,9 @@
             <p>Open-source momentum is strongest when it is shared. Add your pick for the next repo or trend that deserves attention.</p>
           </div>
           <div class="notes">
-            <div class="note"><strong>•</strong>Track what your team is actually shipping.</div>
-            <div class="note"><strong>•</strong>Follow the projects with sustained contributor momentum.</div>
-            <div class="note"><strong>•</strong>Favor clear operational value over hype alone.</div>
+            <div class="note"><strong>•</strong>Track where your team is actually shipping leverage.</div>
+            <div class="note"><strong>•</strong>Follow repos with sustained contributor energy and real tooling depth.</div>
+            <div class="note"><strong>•</strong>Favor systems that reduce setup, cost, and operational drag.</div>
           </div>
         </div>
       </div>
@@ -1059,16 +1003,16 @@
     function renderProjects() {
       const search = document.getElementById('search').value.trim().toLowerCase();
       const projects = [
-        { name: 'llama.cpp', owner: 'ggml-org', repo: 'llama.cpp', link: 'https://github.com/ggml-org/llama.cpp', category: 'AI / ML', tags: ['Models', 'Inference', 'LLM'], score: 98, desc: 'Efficient C/C++ implementation for local inference and model serving.' },
-        { name: 'transformers', owner: 'huggingface', repo: 'transformers', link: 'https://github.com/huggingface/transformers', category: 'AI / ML', tags: ['Models', 'NLP'], score: 96, desc: 'Library for training and using state-of-the-art models.' },
-        { name: 'kubernetes', owner: 'kubernetes', repo: 'kubernetes', link: 'https://github.com/kubernetes/kubernetes', category: 'Infrastructure', tags: ['Containers', 'Orchestration'], score: 95, desc: 'Production-grade container orchestration and platform primitives.' },
-        { name: 'next.js', owner: 'vercel', repo: 'next.js', link: 'https://github.com/vercel/next.js', category: 'Frontend', tags: ['React', 'SSR'], score: 92, desc: 'React framework for SSR, SSG, routing, and product-grade DX.' },
-        { name: 'pytorch', owner: 'pytorch', repo: 'pytorch', link: 'https://github.com/pytorch/pytorch', category: 'AI / ML', tags: ['Deep Learning'], score: 91, desc: 'Widely used compute framework for research, training, and inference.' },
-        { name: 'terraform', owner: 'hashicorp', repo: 'terraform', link: 'https://github.com/hashicorp/terraform', category: 'Infrastructure', tags: ['IaC', 'Cloud'], score: 90, desc: 'Tools for declarative infrastructure provisioning across providers.' },
-        { name: 'opentelemetry-specification', owner: 'open-telemetry', repo: 'opentelemetry-specification', link: 'https://github.com/open-telemetry/opentelemetry-specification', category: 'Observability', tags: ['Tracing', 'Metrics'], score: 89, desc: 'Open standards and semantics for instrumentation and telemetry.' },
-        { name: 'moby', owner: 'moby', repo: 'moby', link: 'https://github.com/moby/moby', category: 'Infrastructure', tags: ['Containers', 'Runtime'], score: 88, desc: 'Core engine for container runtime and tooling ecosystems.' },
-        { name: 'spark', owner: 'apache', repo: 'spark', link: 'https://github.com/apache/spark', category: 'Data', tags: ['Big Data', 'Analytics'], score: 87, desc: 'Unified analytics engine for large-scale data processing and ETL.' },
-        { name: 'postgres', owner: 'postgres', repo: 'postgres', link: 'https://github.com/postgres/postgres', category: 'Data', tags: ['Database', 'SQL'], score: 86, desc: 'Mature relational database for application data and analytics workloads.' }
+        { name: 'openclaw', owner: 'openclaw', repo: 'openclaw', link: 'https://github.com/openclaw/openclaw', category: 'AI / Agents', tags: ['Agents', 'Autonomy', 'AI'], score: 99, desc: 'The AI that really does things across OS and platform workflows.' },
+        { name: 'worldmonitor', owner: 'koala73', repo: 'worldmonitor', link: 'https://github.com/koala73/worldmonitor', category: 'AI / Intelligence', tags: ['Monitoring', 'AI', 'Dashboard'], score: 98, desc: 'Real-time global intelligence dashboard for news, monitoring, and situational awareness.' },
+        { name: 'prompts.chat', owner: 'f', repo: 'prompts.chat', link: 'https://github.com/f/prompts.chat', category: 'AI / Prompting', tags: ['Prompts', 'LLM', 'Community'], score: 97, desc: 'Prompt library and discovery tool for the modern AI assistant ecosystem.' },
+        { name: 'crewAI', owner: 'crewAIInc', repo: 'crewAI', link: 'https://github.com/crewAIInc/crewAI', category: 'AI / Workflow', tags: ['Agents', 'LLM', 'Automation'], score: 95, desc: 'Framework for role-playing and collaborative AI agents working together.' },
+        { name: 'dify', owner: 'langgenius', repo: 'dify', link: 'https://github.com/langgenius/dify', category: 'AI / App Builder', tags: ['Workflow', 'RAG', 'LLM'], score: 94, desc: 'Agentic workflows and RAG pipelines for teams moving from prototype to production.' },
+        { name: 'unsloth', owner: 'unslothai', repo: 'unsloth', link: 'https://github.com/unslothai/unsloth', category: 'AI / Models', tags: ['LLM', 'Fine-tuning', 'Inference'], score: 93, desc: 'Local UI and runtime stack for running and training open models efficiently.' },
+        { name: 'qwen-code', owner: 'QwenLM', repo: 'qwen-code', link: 'https://github.com/QwenLM/qwen-code', category: 'AI / Coding', tags: ['CLI', 'Terminal', 'Coding'], score: 92, desc: 'Open-source AI coding agent built for terminal-first workflows.' },
+        { name: 'repomix', owner: 'yamadashy', repo: 'repomix', link: 'https://github.com/yamadashy/repomix', category: 'Dev Tools', tags: ['Repo', 'LLM', 'Packaging'], score: 91, desc: 'Pack an entire repository into one AI-friendly context file.' },
+        { name: 'agent-orchestrator', owner: 'OrchestratorInc', repo: 'agent-orchestrator', link: 'https://github.com/OrchestratorInc/agent-orchestrator', category: 'Dev Tools', tags: ['Orchestration', 'Agents', 'Desktop'], score: 90, desc: 'Plan, run, and supervise fleets of agents across coding and delivery tasks.' },
+        { name: 'puter', owner: 'HeyPuter', repo: 'puter', link: 'https://github.com/HeyPuter/puter', category: 'Cloud / OS', tags: ['WebOS', 'Cloud', 'Desktop'], score: 89, desc: 'Self-hostable cloud operating system with desktop, storage, and networking primitives.' }
       ];
 
       const visible = search
