@@ -9,10 +9,10 @@
   <meta property="og:description" content="Discover the weekly open-source signal digest across AI, infrastructure, data, and developer tooling.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vaibhavpatil123.github.io/opensource-os-orbit/">
-  <meta property="og:image" content="https://vaibhavpatil123.github.io/opensource-os-orbit/og-preview.png">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://vaibhavpatil123.github.io/opensource-os-orbit/">
   <title>OpenSource(OS) Orbit</title>
-  <link rel="icon" type="image/png" href="https://vaibhavpatil123.github.io/opensource-os-orbit/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <style>
     :root {
       --bg: #070b18;
@@ -35,6 +35,19 @@
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: -60px;
+      z-index: 200;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 800;
+      transition: top 0.18s ease;
+    }
+    .skip-link:focus { top: 12px; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -734,9 +747,10 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar">
     <nav class="shell nav" aria-label="Main navigation">
-      <a class="brand" href="#top"><i class="logo"></i>OpenSource(OS) Orbit</a>
+      <a class="brand" href="#main-content"><i class="logo"></i>OpenSource(OS) Orbit</a>
       <div class="navlinks" id="navLinks">
         <a href="#projects">Discover</a>
         <a href="#radar">Radar</a>
@@ -754,13 +768,13 @@
     </div>
   </header>
 
-  <main id="top" class="shell">
+  <main id="main-content" class="shell">
     <section class="hero reveal">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Weekly signal · 2026 / Week 44</span>
+          <span class="eyebrow" id="editionLabel">Weekly signal</span>
           <h1>What’s rising in the <span class="shine">open-source</span> universe.</h1>
-          <p>Built from live GitHub momentum: the fastest-rising AI, cloud, and developer tooling repos are drifting toward agentic workflows, local-first AI, and self-hosted platforms.</p>
+          <p>A curated weekly view of GitHub momentum across AI, cloud, and developer tooling—focused on agentic workflows, local-first AI, and self-hosted platforms.</p>
           <div class="hero-actions">
             <a class="btn primary" href="#projects">Browse the signal</a>
             <a class="btn" href="https://github.com/vaibhavpatil123/opensource-os-orbit" target="_blank" rel="noreferrer">View source</a>
@@ -895,7 +909,7 @@
     </div>
   </footer>
 
-  <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-card" role="document">
       <div class="modal-header">
         <div>
@@ -916,6 +930,19 @@
   </div>
 
   <script>
+    function getIsoWeek(date) {
+      const utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNumber = utcDate.getUTCDay() || 7;
+      utcDate.setUTCDate(utcDate.getUTCDate() + 4 - dayNumber);
+      const yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
+      const week = Math.ceil((((utcDate - yearStart) / 86400000) + 1) / 7);
+      return { year: utcDate.getUTCFullYear(), week };
+    }
+
+    const edition = getIsoWeek(new Date());
+    document.getElementById('editionLabel').textContent =
+      `Weekly signal · ${edition.year} / Week ${String(edition.week).padStart(2, '0')}`;
+
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     hamburger.addEventListener('click', () => {
@@ -923,6 +950,13 @@
       hamburger.setAttribute('aria-expanded', String(!isOpen));
       mobileMenu.style.display = isOpen ? 'none' : 'block';
       mobileMenu.setAttribute('aria-hidden', String(isOpen));
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.style.display = 'none';
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      });
     });
 
     const modal = document.getElementById('projectModal');
@@ -933,8 +967,12 @@
     const modalRepoBtn = document.getElementById('modalRepoBtn');
     const modalClose = document.getElementById('modalClose');
     const modalCopy = document.getElementById('modalCopy');
+    let modalTrigger = null;
+    let repoRequestController = null;
+    let repoRequestId = 0;
 
     function openModal(project) {
+      modalTrigger = document.activeElement;
       modalTitle.textContent = project.name;
       modalTagline.textContent = `${project.category} · ${project.tags.join(', ')}`;
       modalBody.textContent = 'Loading details…';
@@ -943,13 +981,18 @@
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      modalClose.focus();
       fetchRepoData(project.owner, project.repo);
     }
 
     function closeModal() {
+      repoRequestId += 1;
+      if (repoRequestController) repoRequestController.abort();
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (modalTrigger) modalTrigger.focus();
+      modalTrigger = null;
     }
 
     modalClose.addEventListener('click', closeModal);
@@ -957,9 +1000,22 @@
       if (event.target === modal) closeModal();
     });
     modalCopy.addEventListener('click', async () => {
+      let copied = false;
       try {
-        await navigator.clipboard.writeText(modalRepoBtn.href);
-        modalCopy.textContent = 'Copied!';
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(modalRepoBtn.href);
+          copied = true;
+        } else {
+          const input = document.createElement('textarea');
+          input.value = modalRepoBtn.href;
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          copied = document.execCommand('copy');
+          input.remove();
+        }
+        modalCopy.textContent = copied ? 'Copied!' : 'Copy failed';
         setTimeout(() => {
           modalCopy.textContent = 'Copy repo URL';
         }, 1200);
@@ -971,38 +1027,94 @@
       }
     });
 
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (modal.classList.contains('open')) closeModal();
+        if (hamburger.getAttribute('aria-expanded') === 'true') {
+          hamburger.click();
+          hamburger.focus();
+        }
+      }
+      if (event.key === 'Tab' && modal.classList.contains('open')) {
+        const focusable = modal.querySelectorAll('a[href], button:not([disabled])');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
     async function fetchRepoData(owner, repo) {
+      const requestId = ++repoRequestId;
+      if (repoRequestController) repoRequestController.abort();
+      repoRequestController = new AbortController();
+      const cacheKey = `orbit-repo-${owner}-${repo}`;
+
       try {
-        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
-        if (!res.ok) {
-          modalBody.textContent = 'Could not load repo details — rate limit or network issue.';
-          modalStats.textContent = 'GitHub API unavailable';
-          return;
+        let data;
+        let cached = null;
+        try {
+          cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        } catch {
+          cached = null;
+        }
+        if (cached && Date.now() - cached.cachedAt < 30 * 60 * 1000) {
+          data = cached.data;
+        } else {
+          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+            signal: repoRequestController.signal
+          });
+          if (!res.ok) {
+            if (requestId === repoRequestId) {
+              modalBody.textContent = 'Could not load repo details — rate limit or network issue.';
+              modalStats.textContent = 'GitHub API unavailable';
+            }
+            return;
+          }
+          data = await res.json();
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify({ cachedAt: Date.now(), data }));
+          } catch {
+            // Cache storage can be unavailable in private or restricted contexts.
+          }
         }
 
-        const data = await res.json();
+        if (requestId !== repoRequestId) return;
         const desc = data.description || 'No description available.';
         const stars = (data.stargazers_count || 0).toLocaleString();
         const forks = (data.forks_count || 0).toLocaleString();
 
-        modalBody.innerHTML = `
-          <p>${desc}</p>
-          <div class="meta-row">
-            <span class="meta-item">⭐ ${stars}</span>
-            <span class="meta-item">🍴 ${forks}</span>
-            <span class="meta-item">🧩 ${data.language || 'Multi-language'}</span>
-          </div>
-        `;
+        modalBody.replaceChildren();
+        const description = document.createElement('p');
+        description.textContent = desc;
+        const metaRow = document.createElement('div');
+        metaRow.className = 'meta-row';
+        [
+          `⭐ ${stars}`,
+          `🍴 ${forks}`,
+          `🧩 ${data.language || 'Multi-language'}`
+        ].forEach((text) => {
+          const meta = document.createElement('span');
+          meta.className = 'meta-item';
+          meta.textContent = text;
+          metaRow.appendChild(meta);
+        });
+        modalBody.append(description, metaRow);
         modalStats.textContent = `⭐ ${stars} · 🍴 ${forks}`;
-      } catch {
-        modalBody.textContent = 'Error loading repo details.';
-        modalStats.textContent = 'Unavailable';
+      } catch (error) {
+        if (error.name !== 'AbortError' && requestId === repoRequestId) {
+          modalBody.textContent = 'Error loading repo details.';
+          modalStats.textContent = 'Unavailable';
+        }
       }
     }
 
-    function renderProjects() {
-      const search = document.getElementById('search').value.trim().toLowerCase();
-      const projects = [
+    const projects = [
         { name: 'openclaw', owner: 'openclaw', repo: 'openclaw', link: 'https://github.com/openclaw/openclaw', category: 'AI / Agents', tags: ['Agents', 'Autonomy', 'AI'], score: 99, desc: 'The AI that really does things across OS and platform workflows.' },
         { name: 'worldmonitor', owner: 'koala73', repo: 'worldmonitor', link: 'https://github.com/koala73/worldmonitor', category: 'AI / Intelligence', tags: ['Monitoring', 'AI', 'Dashboard'], score: 98, desc: 'Real-time global intelligence dashboard for news, monitoring, and situational awareness.' },
         { name: 'prompts.chat', owner: 'f', repo: 'prompts.chat', link: 'https://github.com/f/prompts.chat', category: 'AI / Prompting', tags: ['Prompts', 'LLM', 'Community'], score: 97, desc: 'Prompt library and discovery tool for the modern AI assistant ecosystem.' },
@@ -1015,6 +1127,8 @@
         { name: 'puter', owner: 'HeyPuter', repo: 'puter', link: 'https://github.com/HeyPuter/puter', category: 'Cloud / OS', tags: ['WebOS', 'Cloud', 'Desktop'], score: 89, desc: 'Self-hostable cloud operating system with desktop, storage, and networking primitives.' }
       ];
 
+    function renderProjects() {
+      const search = document.getElementById('search').value.trim().toLowerCase();
       const visible = search
         ? projects.filter((p) => [p.name, p.category, p.tags.join(' '), p.desc].join(' ').toLowerCase().includes(search))
         : projects;
@@ -1039,7 +1153,8 @@
       `).join('');
 
       document.querySelectorAll('.project-card').forEach((card) => {
-        card.addEventListener('click', () => {
+        card.addEventListener('click', (event) => {
+          if (event.target.closest('a')) return;
           const owner = card.dataset.owner;
           const repo = card.dataset.repo;
           const link = card.dataset.link;
@@ -1050,7 +1165,7 @@
         });
 
         card.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
+          if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
             event.preventDefault();
             card.click();
           }
